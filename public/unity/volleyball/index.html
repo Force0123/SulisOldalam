@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Strandröplabda</title>
+    <link rel="icon" href="favicon.ico">
+    <style>
+      html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+      #unity-canvas { display: block; width: 100%; height: 100%; background: #000; outline: none; }
+      #betoltes {
+        position: absolute; inset: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 12px;
+        color: #f3f4f6; font: 16px system-ui, 'Segoe UI', Roboto, sans-serif;
+      }
+      #sav { width: min(60%, 320px); height: 10px; border-radius: 5px; background: #2e303a; overflow: hidden; }
+      #sav-tele { width: 0; height: 100%; background: #c084fc; transition: width 0.2s; }
+      #hiba { color: #fca5a5; max-width: 80%; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div id="betoltes">
+      <div id="szoveg">Betöltés…</div>
+      <div id="sav"><div id="sav-tele"></div></div>
+    </div>
+    <script>
+      var canvas = document.getElementById("unity-canvas");
+      var betoltes = document.getElementById("betoltes");
+      var savTele = document.getElementById("sav-tele");
+
+      function hibaMutat(uzenet) {
+        betoltes.style.display = "flex";
+        betoltes.innerHTML = "";
+        var div = document.createElement("div");
+        div.id = "hiba";
+        div.textContent = "Hiba: " + uzenet;
+        betoltes.appendChild(div);
+      }
+
+      var buildUrl = "Build";
+      var config = {
+        arguments: [],
+        dataUrl: buildUrl + "/Web.data.unityweb",
+        frameworkUrl: buildUrl + "/Web.framework.js.unityweb",
+        codeUrl: buildUrl + "/Web.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "DefaultCompany",
+        productName: "Valliballl",
+        productVersion: "1.0",
+        showBanner: function (msg, type) {
+          if (type === "error") hibaMutat(msg);
+          else console.warn(msg);
+        },
+      };
+
+      // Kattintásra kapja meg a fókuszt a játék, így működik a billentyűzet az iframe-ben is.
+      canvas.addEventListener("pointerdown", function () { canvas.focus(); });
+
+      var script = document.createElement("script");
+      script.src = buildUrl + "/Web.loader.js";
+      script.onload = function () {
+        createUnityInstance(canvas, config, function (progress) {
+          savTele.style.width = 100 * progress + "%";
+        }).then(function () {
+          betoltes.style.display = "none";
+          canvas.focus();
+        }).catch(function (message) {
+          hibaMutat(message);
+        });
+      };
+      script.onerror = function () { hibaMutat("nem sikerült betölteni a játékot."); };
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>

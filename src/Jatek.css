@@ -1,0 +1,71 @@
+.jatek {
+  padding: 0 16px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.jatek h1 {
+  margin-bottom: 0;
+}
+
+.jatek-leiras {
+  max-width: 640px;
+}
+
+.jatek-keret {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: var(--shadow);
+}
+
+.jatek-keret iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.jatek-gomb {
+  font: inherit;
+  font-size: 16px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+
+  &:hover {
+    border-color: var(--accent-border);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.fomenu {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+
+  a {
+    color: var(--text-h);
+    text-decoration: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+  }
+  a.active {
+    color: var(--accent);
+    background: var(--accent-bg);
+  }
+}

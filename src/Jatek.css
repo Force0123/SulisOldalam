@@ -50,22 +50,3 @@
     outline-offset: 2px;
   }
 }
-
-.fomenu {
-  display: flex;
-  justify-content: center;
-  gap: 24px;
-  padding: 16px;
-  border-bottom: 1px solid var(--border);
-
-  a {
-    color: var(--text-h);
-    text-decoration: none;
-    padding: 4px 8px;
-    border-radius: 4px;
-  }
-  a.active {
-    color: var(--accent);
-    background: var(--accent-bg);
-  }
-}

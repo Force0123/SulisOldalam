@@ -1,0 +1,231 @@
+.banner {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+/* ---------- Strandröplabda (pixel art) ---------- */
+
+.roplabda-hatter,
+.roplabda-labda-y img {
+  image-rendering: pixelated;
+}
+
+.roplabda-hatter {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.roplabda-cim {
+  position: absolute;
+  top: 9%;
+  left: 0;
+  right: 0;
+  font-family: 'Pixelify Sans', monospace;
+  font-weight: 700;
+  font-size: clamp(26px, 3.4vw, 46px);
+  letter-spacing: 0.06em;
+  color: #fff6d8;
+  /* kemény, lépcsős "pixel" árnyék */
+  text-shadow:
+    3px 0 0 #2a1840,
+    -3px 0 0 #2a1840,
+    0 3px 0 #2a1840,
+    0 -3px 0 #2a1840,
+    3px 3px 0 #2a1840,
+    -3px 3px 0 #2a1840,
+    3px -3px 0 #2a1840,
+    -3px -3px 0 #2a1840,
+    0 7px 0 #e8434b,
+    3px 7px 0 #e8434b,
+    -3px 7px 0 #e8434b;
+}
+
+/* A labda vízszintes (x) és függőleges (y) mozgása külön elemen fut,
+   így az ív szép parabola lesz. A százalékok a 240x90-es kép pixeleiből jönnek. */
+.roplabda-labda-x {
+  position: absolute;
+  inset: 0;
+  left: 36.7%;
+  pointer-events: none;
+}
+
+.roplabda-labda-y {
+  position: absolute;
+  top: 43%;
+  left: 0;
+  width: calc(100% / 240 * 10 / (1 - 0.367));
+  aspect-ratio: 1;
+  animation: labda-lebeg 1.6s ease-in-out infinite;
+}
+
+.roplabda-labda-y img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes labda-lebeg {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-35%);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .kartya:hover .roplabda-labda-x {
+    animation: labda-x 1.3s linear infinite alternate;
+  }
+  .kartya:hover .roplabda-labda-y {
+    animation: labda-y 1.3s infinite alternate;
+  }
+  .kartya:hover .roplabda-labda-y img {
+    animation: labda-porog 0.5s steps(4) infinite;
+  }
+}
+
+@keyframes labda-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    /* 36.7% -> 60.4% a kártya szélességéhez képest */
+    transform: translateX(37.4%);
+  }
+}
+
+@keyframes labda-y {
+  0% {
+    top: 43%;
+    animation-timing-function: ease-out;
+  }
+  50% {
+    top: 14%;
+    animation-timing-function: ease-in;
+  }
+  100% {
+    top: 66%;
+  }
+}
+
+@keyframes labda-porog {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roplabda-labda-y {
+    animation: none;
+  }
+}
+
+/* ---------- Rólam ---------- */
+
+.rolam-banner {
+  background: linear-gradient(120deg, #fff0e6 0%, #ffe4ef 100%);
+  gap: 18px;
+}
+
+.rolam-cim {
+  font-family: 'Londrina Solid', system-ui, sans-serif;
+  font-weight: 900;
+  font-size: clamp(40px, 4.6vw, 64px);
+  color: #2b1d3a;
+}
+
+.rolam-integetes {
+  font-size: clamp(36px, 4vw, 54px);
+  transform-origin: 70% 80%;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .kartya:hover .rolam-integetes {
+    animation: integet 0.9s ease-in-out infinite;
+  }
+}
+
+@keyframes integet {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(18deg);
+  }
+  75% {
+    transform: rotate(-12deg);
+  }
+}
+
+/* ---------- Hamarosan (helykitöltő) ---------- */
+
+.hamarosan-cim {
+  font-family: 'Londrina Solid', system-ui, sans-serif;
+  font-weight: 900;
+  font-size: clamp(38px, 4.4vw, 62px);
+  position: relative;
+  z-index: 1;
+}
+
+.betu-kezirasos .hamarosan-cim {
+  font-family: 'Caveat', cursive;
+  font-weight: 700;
+  font-size: clamp(44px, 5vw, 72px);
+}
+
+.hamarosan-cimke {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.07);
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.sotet .hamarosan-cimke {
+  background: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.disz {
+  position: absolute;
+  font-size: clamp(26px, 3vw, 40px);
+  line-height: 1;
+}
+
+.disz-0 {
+  left: 7%;
+  top: 16%;
+  transform: rotate(-12deg);
+}
+.disz-1 {
+  left: 12%;
+  bottom: 12%;
+  transform: rotate(10deg);
+}
+.disz-2 {
+  right: 9%;
+  bottom: 14%;
+  transform: rotate(-8deg);
+}
+.disz-3 {
+  left: 30%;
+  top: 8%;
+  transform: rotate(14deg);
+  font-size: clamp(20px, 2.2vw, 30px);
+}

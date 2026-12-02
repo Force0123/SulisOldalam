@@ -1,23 +1,30 @@
-import { BrowserRouter, NavLink, Routes, Route } from 'react-router-dom';
-import App from './App';
-import Bio from './Bio';
-import Jatek from './Jatek';
-import './Jatek.css';
+import { BrowserRouter, Link, Outlet, Routes, Route } from 'react-router-dom'
+import Fooldal from './Fooldal'
+import Bio from './Bio'
+import Jatek from './Jatek'
+import './Aloldal.css'
+
+// Minden aloldal tetején egy "vissza a főoldalra" link van.
+const Aloldal = () => (
+  <div className="aloldal">
+    <Link to="/" className="vissza">
+      ← Keve világa
+    </Link>
+    <Outlet />
+  </div>
+)
 
 const Routing = () => {
-    return (
-        <BrowserRouter>
-            <nav className="fomenu">
-                <NavLink to="/" end>Főoldal</NavLink>
-                <NavLink to="/jatek">Játék</NavLink>
-                <NavLink to="/Bio">Bio</NavLink>
-            </nav>
-            <Routes>
-                <Route path="/" element={<App />} />
-                <Route path="/jatek" element={<Jatek />} />
-                <Route path="/Bio" element={<Bio />} />
-            </Routes>
-        </BrowserRouter>
-    );
-};
-export default Routing;
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Fooldal />} />
+        <Route element={<Aloldal />}>
+          <Route path="/jatek" element={<Jatek />} />
+          <Route path="/Bio" element={<Bio />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  )
+}
+export default Routing

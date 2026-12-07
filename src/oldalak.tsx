@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { HamarosanBanner, RolamBanner, RoplabdaBanner } from './Bannerek'
+import { HamarosanBanner, KaszinoBanner, RolamBanner, RoplabdaBanner } from './Bannerek'
 
 // Az összes fül/oldal listája a főoldalon.
 // Új oldal hozzáadása: írj ide egy új elemet. Ha van `utvonal`, a kártya
@@ -46,15 +46,8 @@ export const oldalak: Oldal[] = [
   {
     id: 'kaszino',
     cim: 'Kaszinó',
-    banner: (
-      <HamarosanBanner
-        cim="Kaszinó"
-        hatter="radial-gradient(circle at 50% 40%, #1f7a4d 0%, #0e4a2e 75%)"
-        szin="#ffd75e"
-        sotet
-        diszek={['🎲', '🃏', '🎰', '🪙']}
-      />
-    ),
+    utvonal: '/kaszino',
+    banner: <KaszinoBanner />,
   },
   {
     id: 'rolam',

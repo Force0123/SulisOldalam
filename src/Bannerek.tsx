@@ -1,7 +1,15 @@
 import type { CSSProperties } from 'react'
 import hatterKep from './assets/roplabda-hatter.png'
 import labdaKep from './assets/roplabda-labda.png'
+import kaszinoKapu from './assets/kaszino/kapu.webp'
 import './Bannerek.css'
+
+export const KaszinoBanner = () => (
+  <div className="banner kaszino-banner">
+    <img src={kaszinoKapu} alt="" draggable={false} />
+    <span>Kaszinó</span>
+  </div>
+)
 
 // A strandröplabda kártya: pixel art háttér + külön animált labda.
 // Egérrel fölé állva a labda átrepül a háló fölött.

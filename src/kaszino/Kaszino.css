@@ -1,0 +1,715 @@
+.kaszino {
+  --arany: #f7ce86;
+  --papir: #fff1d2;
+  --halvany: #c9bbaa;
+  --sotet: #120e14;
+  --fokusz: #80ffed;
+  min-height: 100svh;
+  padding: clamp(12px, 2vw, 24px);
+  color: var(--papir);
+  background: radial-gradient(ellipse at 50% 12%, #302029, #120e14 55%, #0c0a10 100%);
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.kaszino-keret { max-width: 1240px; margin-inline: auto; }
+.kaszino-nav { margin-bottom: 6px; }
+.kaszino a { color: var(--arany); text-underline-offset: 4px; }
+.kaszino-nav a, .kaszino-jatek-fejlec a { font-size: .85rem; }
+.kaszino h1 {
+  margin: 0 0 .4em;
+  color: var(--papir);
+  font: normal clamp(30px, 4vw, 56px)/1.06 Georgia, serif;
+  letter-spacing: -.025em;
+}
+.kaszino-jatek-fejlec { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 22px; }
+.kaszino-jatek-fejlec h1 { order: -1; }
+.kaszino :is(a, button, summary):focus-visible {
+  outline: 3px solid var(--fokusz);
+  outline-offset: 3px;
+}
+.kaszino button {
+  color: var(--papir);
+  border: 1px solid #aa7745;
+  background: #261b22;
+  border-radius: 7px;
+  font: inherit;
+  cursor: pointer;
+  min-height: 44px;
+  padding: .3em .8em;
+  touch-action: manipulation;
+}
+.kaszino button:hover:not(:disabled) { box-shadow: inset 0 0 0 1px var(--arany); }
+.kaszino button:disabled { filter: saturate(.5); color: #b7aca6; cursor: default; }
+.kaszino button[aria-pressed='true'] {
+  border-color: var(--fokusz);
+  box-shadow: inset 0 0 0 1px var(--fokusz);
+  color: #fff;
+}
+.kaszino-jelenet {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1672 / 941;
+  border: 1px solid #80613d;
+  border-radius: clamp(8px, 1.15vw, 17px);
+  overflow: hidden;
+  background-color: #1d141c;
+  background-size: 100% 100%;
+  box-shadow: 0 16px 48px #0503077a;
+  container-type: inline-size;
+}
+.kaszino-penztarca {
+  position: absolute;
+  z-index: 3;
+  inset: 2.45% .9% auto auto;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .38em;
+  min-width: 15.1%;
+  min-height: 7.7%;
+  padding: .2em .56em;
+  color: var(--papir);
+  border: 1px solid #e6b365;
+  border-radius: .65em;
+  background: linear-gradient(160deg, #332623, #121013 65%);
+  box-shadow: 0 2px 6px #000b;
+  font: 700 clamp(13px, 2.15cqw, 30px)/1.15 Georgia, serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.kaszino-erme {
+  display: grid;
+  place-items: center;
+  width: 1.16em;
+  height: 1.16em;
+  border: .13em double #fff4b1;
+  border-radius: 50%;
+  color: #754415;
+  background: linear-gradient(145deg, #fff4ba, #db942e);
+  text-shadow: 0 1px 0 #fff8ac;
+}
+.kaszino-csak-felolvaso {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.kaszino-allomasok { position: absolute; inset: 0; }
+.kaszino-allomas {
+  position: absolute;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 5px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  text-decoration: none;
+  touch-action: manipulation;
+  transition: background-color .18s, border-color .18s, box-shadow .18s;
+}
+.allomas-rulett { inset: 53% 65% 12% 1.6%; }
+.allomas-blackjack { inset: 55% 1.8% 12% 65%; }
+.allomas-nyerogep { inset: 27% 72.6% 47.6% 14%; }
+.allomas-crash { inset: 26.3% 8.6% 45% 73.3%; }
+.kaszino-kapu { position: absolute; z-index: 4; inset: 0; overflow: hidden; }
+.kaszino-kapu::before, .kapuszarny {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--kapu-kep) center / 100% 100%;
+  pointer-events: none;
+}
+.kaszino-kapu::before { animation: kapu-felfedes 3s ease both; }
+.kapuszarny.bal {
+  clip-path: polygon(0 0, 25% 0, 34% 15%, 34% 90%, 28% 100%, 0 100%);
+  animation: kapu-bal 3s ease both;
+}
+.kapuszarny.jobb {
+  clip-path: polygon(75% 0, 100% 0, 100% 100%, 75% 100%, 69% 90%, 69% 15%);
+  animation: kapu-jobb 3s ease both;
+}
+.kaszino-kapu button { position: absolute; z-index: 1; bottom: 6%; right: 3%; background: #151018; }
+@keyframes kapu-felfedes { 0%, 15% { opacity: 1; } 64%, 100% { opacity: 0; } }
+@keyframes kapu-bal { 0%, 15% { transform: translateX(0); } 100% { transform: translateX(-35%); } }
+@keyframes kapu-jobb { 0%, 15% { transform: translateX(0); } 100% { transform: translateX(32%); } }
+
+.jatek-jelenet { background-image: var(--jatek-kep); }
+.kaszino-akciok {
+  position: absolute;
+  z-index: 2;
+  inset: 73.5% 33.5% 12% 33.5%;
+  display: flex;
+  gap: clamp(4px, 1.5cqw, 22px);
+  align-items: center;
+  justify-content: center;
+}
+.kaszino-akciok button {
+  border: max(1px, .19cqw) solid #e3ae5a;
+  border-radius: .65em;
+  box-shadow: 0 3px 4px #0e0211a8, inset 0 0 10px #fa5cbb80;
+  background: linear-gradient(180deg, #8b1455, #520637 65%, #711245);
+  font: 700 clamp(16px, 2.55cqw, 36px)/1.1 Georgia, serif;
+  width: 100%;
+  height: 92%;
+}
+.kaszino-akciok button:disabled { background: linear-gradient(180deg, #542740, #2e1427); }
+.kaszino-vezerles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px 16px;
+  padding: 12px 0;
+}
+.kaszino-tetek {
+  display: flex;
+  align-items: center;
+  gap: clamp(4px, 1vw, 10px);
+}
+.kaszino-tetek span { margin-right: 3px; color: var(--arany); }
+.kaszino-tetek button { min-width: 44px; padding-inline: .62em; font-variant-numeric: tabular-nums; }
+.kaszino-eredmeny { font-size: .95rem; min-height: 1.3em; }
+.kaszino-uzenet { margin: 10px 0; color: var(--papir); font-size: .9rem; }
+.kaszino-ujrakezd button { margin: 5px; }
+.kaszino-szabalyok { color: var(--halvany); border-top: 1px solid #654637; font-size: .85rem; }
+.kaszino-szabalyok summary { width: fit-content; padding: 8px 0; color: var(--arany); cursor: pointer; }
+.kaszino-szabalyok p { max-width: 75ch; }
+.kaszino-szabalyok ul { display: flex; flex-wrap: wrap; gap: .3em 1.5em; padding-inline-start: 1.2em; }
+.kaszino-labjegyzet { margin-top: 12px; color: var(--halvany); font-size: .7rem; }
+
+.jatek-rulett {
+  --rulett-piros: #ad192f;
+  --rulett-fekete: #1e2531;
+  --rulett-zold: #05745c;
+}
+.rulett-kerek {
+  position: absolute;
+  left: .6%;
+  top: 21%;
+  display: grid;
+  place-items: center;
+  width: 41%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #422015 0 3px, #673c28 4px 5px, #200f13 6px 9px);
+  box-shadow: inset 0 0 15px 3px #110607, 0 10px 16px #0b0509c4;
+  border: .42cqw ridge #bd7d3e;
+  box-sizing: border-box;
+}
+@keyframes rulett-forgas { to { rotate: 1080deg; } }
+.rulett-tabla {
+  position: absolute;
+  inset: 32% 1.6% auto 42%;
+  padding: 1.2cqw;
+  background: radial-gradient(ellipse at 30% 25%, #116452, #093b38 80%);
+  border: 1px solid #d5ab75;
+  box-shadow: 0 6px 26px #050409c9;
+  border-radius: .65em;
+}
+.rulett-szamok { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 2px; grid-auto-rows: clamp(34px, 4.1cqw, 52px); }
+.rulett-kulso { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-top: 6px; }
+.rulett-tabla button { min-width: 0; min-height: 0; padding: 0; font-size: clamp(12px, 1.65cqw, 22px); border-radius: 3px; font-family: Georgia, serif; }
+.rulett-tabla button:disabled { opacity: .8; }
+.rulett-tabla .rulett-nyertes { outline: 2px solid #ffd076; outline-offset: -2px; color: white; }
+.rulett-tabla .rulett-zold { grid-row: span 3; background: var(--rulett-zold); }
+.rulett-tabla .rulett-piros { background: var(--rulett-piros); }
+.rulett-tabla .rulett-fekete { background: var(--rulett-fekete); }
+.rulett-kulso button { min-height: 38px; }
+.jatek-rulett .kaszino-akciok { inset: 76% 18% 11% 56%; }
+
+.bj-asztal {
+  position: absolute;
+  inset: 24% 17.5% 27% 17.5%;
+  display: grid;
+  align-content: space-evenly;
+  gap: 5px;
+  padding: .7cqw;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 45%, #0b5749, #06413c 68%, #073333);
+  border-block: 1px solid #ab8a57;
+  border-radius: 35% 35% 25% 25% / 10% 10% 12% 12%;
+  box-shadow: 0 0 22px #052d2c;
+}
+.bj-kez p { font: 700 clamp(12px, 1.55cqw, 22px)/1.2 Georgia, serif; color: #ffdda0; margin-bottom: .35em; }
+.bj-lapok { display: flex; justify-content: center; flex-wrap: wrap; gap: clamp(3px, .65cqw, 8px); }
+.bj-lap, .bj-ures {
+  display: grid;
+  align-content: center;
+  width: clamp(34px, 6.4cqw, 80px);
+  aspect-ratio: .74;
+  border: 1px solid #d4ae76;
+  border-radius: 7%;
+  background: linear-gradient(135deg, #fff8e6, #ebcfaa);
+  box-shadow: 0 3px 8px #011b18c9;
+  color: #211929;
+  font: 700 clamp(17px, 2.7cqw, 39px)/.95 Georgia, serif;
+}
+.bj-piros { color: #9c1531; }
+.bj-hatlap {
+  box-shadow: inset 0 0 0 3px #2b1d3d, inset 0 0 0 4px #d4ae76, 0 3px 8px #011b18c9;
+  background: repeating-conic-gradient(from 25deg at 50% 100%, #2b1d3d 0deg 12deg, #c2945a 13deg 14deg);
+}
+.bj-ures { background: #0c30254d; border: 1px dashed #cda973; box-shadow: none; }
+.jatek-blackjack .kaszino-akciok { inset: 74% 17% 15.5%; background: #073730; padding: .35cqw; border-radius: 8px; }
+.jatek-blackjack .kaszino-akciok button { background: linear-gradient(180deg, #106251, #0d392f); box-shadow: 0 3px 5px #021d1a; }
+
+.nyerogep-dobok {
+  position: absolute;
+  inset: 22.8% 20% 28.5%;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  background: #422834;
+  border-radius: 6% / 9%;
+  border: .25cqw solid #4d3025;
+  box-shadow: inset 0 0 7px #000, 0 1px 8px #0e0504;
+  overflow: hidden;
+}
+.dob-ablak { position:relative; overflow:hidden; min-height:0; }
+.dob-szalag { position:absolute; inset:0; }
+.dob-szalag .nyerogep-cella { height:25%; box-sizing:border-box; overflow:hidden; }
+.dob-nyerovonal {
+  position:absolute; z-index:1; left:10%; height:3px; pointer-events:none;
+  background:#fff0a8; border-radius:4px;
+  box-shadow:0 0 2px 1px #963119,0 0 8px 2px #f49326;
+  transform-origin:left; animation:nyerovonal-rajz .38s ease-out both;
+}
+.dob-nyerovonal::before,.dob-nyerovonal::after {
+  content:''; position:absolute; top:50%; width:7px; height:7px; border-radius:50%;
+  background:#fff6c1; box-shadow:0 0 0 1px #9a5520; transform:translate(-50%,-50%);
+}
+.dob-nyerovonal::after {left:100%}
+@keyframes nyerovonal-rajz {from {transform:scaleX(0)} to {transform:scaleX(1)}}
+.jatek-nyerogep .kaszino-unnep {place-items:start center; padding-top:2%}
+.jatek-nyerogep .kaszino-unnep strong {font-size:clamp(16px,2.1cqw,30px)}
+.nyerogep-cella {
+  display: grid;
+  place-items: center;
+  color: #443026;
+  font: 900 clamp(25px, 4.8cqw, 67px)/1 Georgia, serif;
+  border: 1px solid #a87c55;
+  box-shadow: inset 0 0 9px #613a28a8;
+  background: radial-gradient(ellipse, #fff6db, #ead39f 60%, #b98d65);
+}
+.nyerogep-cella.jel-2 span {
+  color: #ffdfa2;
+  border: 2px solid #c19554;
+  border-radius: 4px;
+  padding: .12em .26em;
+  background: #341f29;
+  font-size: .52em;
+}
+.nyerogep-cella.jel-4 span { color: #ae1632; text-shadow: 1px 2px #fad88c, -1px -1px #5d1b19; }
+.jatek-nyerogep .kaszino-akciok { inset: 75.5% 36.3% 10.1%; }
+.jatek-nyerogep .kaszino-akciok button, .jatek-crash .kaszino-akciok button { height: 100%; }
+
+.crash-kijelzo {
+  position: absolute;
+  inset: 14.3% 18.4% 31.3%;
+  overflow: hidden;
+  border-radius: 5% / 10%;
+  background: repeating-linear-gradient(90deg, #72dcc21c 0 1px, transparent 1px 9%),
+    repeating-linear-gradient(0deg, #72dcc21c 0 1px, transparent 1px 12%),
+    radial-gradient(ellipse at 40% 90%, #104b51, #092126 56%, #130d19);
+  border: 1px solid #33242b;
+  text-align: center;
+}
+.crash-szoro {
+  position: relative;
+  z-index: 2;
+  margin-top: 3%;
+  color: #ffe4a0;
+  font: 700 clamp(27px, 6.4cqw, 88px)/1.1 Georgia, serif;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 15px #e0934b9e;
+}
+.crash-zuhanas .crash-szoro { color: #ffc0c9; }
+.crash-futopalya {
+  position: absolute;
+  inset: auto 0 0;
+  height: 16%;
+  background: repeating-linear-gradient(90deg, #402d2f 0 9%, #fff6c1 9.2% 10%, #33282d 10.2% 13%);
+  border-top: 2px solid #ffbc65;
+  transform: perspective(130px) rotateX(38deg);
+  transform-origin: bottom;
+  box-shadow: 0 -3px 17px #e9965245;
+}
+.crash-repulo {
+  position: absolute;
+  z-index: 1;
+  width: 23%;
+  aspect-ratio: 1.72;
+  left: calc(2% + 66% * var(--repules));
+  bottom: calc(13% + 48% * var(--magassag));
+  background: var(--crash-kep) 52.3% 49.5% / 655.7% auto;
+  clip-path: polygon(0 95%, 4% 86%, 12% 77%, 4% 63%, 2% 53%, 10% 47%, 22% 52%, 33% 44%, 45% 32%, 53% 29%, 63% 25%, 72% 21%, 82% 20%, 81% 10%, 81% 1%, 84% 0, 90% 9%, 95% 26%, 99% 54%, 98% 65%, 95% 68%, 85% 55%, 83% 64%, 85% 80%, 79% 97%, 67% 100%, 63% 88%, 32% 92%, 18% 96%);
+}
+.crash-zuhanas .crash-repulo { opacity: .35; rotate: 18deg; }
+.crash-gorbe {
+  position: absolute;
+  z-index: 1;
+  bottom: 13%;
+  left: 3%;
+  width: calc(6% + 67% * var(--repules));
+  height: calc(1% + 50% * var(--repules));
+  border-bottom: 2px solid #ff76bd;
+  border-right: 2px solid #ff76bd;
+  border-radius: 0 0 100% 0;
+  filter: drop-shadow(0 0 5px #ff0181);
+}
+.jatek-crash .kaszino-akciok { inset: 74% 32.5% 12.5%; }
+
+@media (max-width: 700px) {
+  .kaszino { padding: 10px; }
+  .jatek-jelenet {
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+    aspect-ratio: auto;
+    padding: clamp(55px, 19.5vw, 130px) 10px 12px;
+    background-image: linear-gradient(180deg, transparent, #181219 clamp(51px, 15vw, 112px)), var(--jatek-kep);
+    background-position: top;
+    background-size: 100% 100%, 100% auto;
+    background-repeat: no-repeat;
+    background-color: #181219;
+  }
+  .kaszino-penztarca { min-height: 24px; }
+  .jatek-jelenet .kaszino-penztarca { top: clamp(6px, 1.6vw, 12px); }
+  .jatek-jelenet .kaszino-akciok { position: static; padding: 0; background: transparent; }
+  .kaszino-akciok button, .jatek-nyerogep .kaszino-akciok button, .jatek-crash .kaszino-akciok button { height: auto; min-height: 46px; }
+  .rulett-kerek, .rulett-tabla, .bj-asztal, .nyerogep-dobok, .crash-kijelzo { position: relative; inset: auto; }
+  .rulett-kerek { width: min(84%, 350px); align-self: center; }
+  .rulett-kerek > div > span { font-size: clamp(7px, 1.6cqw, 13px); }
+  .rulett-tabla { padding: 8px; }
+  .rulett-tabla button { font: 700 clamp(13px, 2.9cqw, 18px)/1 Georgia, serif; }
+  .rulett-szamok { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 44px; gap: 3px; }
+  .rulett-tabla .rulett-zold { grid-column: 1 / -1; grid-row: auto; }
+  .rulett-kulso button { min-height: 44px; }
+  .bj-asztal { padding: 10px 6px; gap: 10px; }
+  .nyerogep-dobok { min-height: 180px; aspect-ratio: 1.65; }
+  .nyerogep-cella { font-size: clamp(26px, 8cqw, 54px); }
+  .crash-kijelzo { aspect-ratio: 1.9; }
+  .crash-szoro { font-size: clamp(34px, 10cqw, 64px); }
+  .kaszino-eredmeny:empty { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kaszino *, .kaszino *::before { animation: none !important; transition: none !important; }
+  .kaszino-kapu { display: none; }
+  .crash-repulo { left: 12%; bottom: 17%; }
+  .crash-gorbe { width: 14%; height: 7%; }
+}
+
+
+.kaszino button.kaszino-belepes {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: grid;
+  place-items: end center;
+  padding-bottom: 7%;
+  border: 0;
+  background-size: 100% 100%;
+  border-radius: inherit;
+}
+.kaszino-belepes span {
+  padding: .6em 1.6em;
+  color: #ffebbc;
+  background: #191018ed;
+  border: 1px solid #e8ba72;
+  border-radius: 2em;
+  font: 600 clamp(14px, 2cqw, 26px)/1.2 Georgia, serif;
+  box-shadow: 0 0 24px #d6954555;
+}
+.terem-fenyek { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.terem-fenyek::before, .terem-fenyek::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 10% 12% at 51% 16%, #ffd78570, transparent),
+    radial-gradient(ellipse 9% 17% at 49% 42%, #ff238c60, transparent),
+    radial-gradient(ellipse 5% 29% at 69% 29%, #16ffe24a, transparent);
+  mix-blend-mode: screen;
+  animation: terem-ragyogas 4s ease-in-out infinite alternate;
+}
+.terem-fenyek::after {
+  background: radial-gradient(ellipse 5% 14% at 48% 78%, #ff458744, transparent),
+    radial-gradient(ellipse 3% 12% at 54% 80%, #ffc56555, transparent);
+  animation-duration: 6s; animation-direction: alternate-reverse;
+}
+.terem-fenyek i {
+  position: absolute; width: clamp(1px,.17cqw,3px); aspect-ratio: 1; border-radius: 50%;
+  background: #ffe4ab; box-shadow: 0 0 5px #ffae69;
+  animation: terem-por 7s ease-in-out infinite;
+}
+@keyframes terem-ragyogas { from {opacity:.25} to {opacity:1} }
+@keyframes terem-por { 0%,100% {opacity:0} 35% {opacity:.85} 95%,100% {transform:translate(1.7cqw,-5cqw)} }
+.terem-targy { position: absolute; pointer-events: none; opacity: 0; transition: opacity .16s; }
+.kaszino-allomas:is(:hover,:focus-visible,:active) .terem-targy { opacity: 1; }
+.terem-targy i, .terem-targy b { animation-play-state: paused; }
+.kaszino-allomas:is(:hover,:focus-visible,:active) .terem-targy :is(i,b) { animation-play-state: running; }
+.allomas-rulett .terem-targy {
+  left: 29%; top: 5.3%; width: 52%; aspect-ratio: 1;
+  transform-origin: top center; transform: scaleY(.17);
+  border-radius: 50%; overflow: hidden;
+  mask-image: radial-gradient(circle, transparent 0 39%, #000 45% 99%);
+}
+.terem-kerek {
+  display:block; height:100%; border-radius:50%;
+  background: repeating-conic-gradient(#db624a 0 8deg,#ecc98b 8deg 10deg,#221a1e 10deg 18deg,#ecc98b 18deg 20deg);
+  animation: rulett-forgas 3.6s linear infinite;
+}
+.terem-kerek::after { content:''; position:absolute; top:4%; left:47%; width:6%; height:12%; border-radius:50%; background:ivory; }
+.allomas-blackjack .terem-targy { inset: 10% 10% 63% 15%; }
+.osztott-lap {
+  position:absolute; left:37%; top:32%; width:16%; padding:.1em; border-radius:9%;
+  font: bold 1.3cqw Georgia,serif; color:#a32531; background:ivory; box-shadow:0 2px 3px #20130c;
+  animation: terem-osztas 1.75s ease-out infinite;
+}
+@keyframes terem-osztas {
+  0% { transform:translate(260%,-95%) rotate(-22deg) scale(.64); opacity:0 }
+  15%,78% {opacity:1} 68%,100% {transform:translate(0,0) rotate(9deg) skewX(-12deg)} 100% {opacity:0}
+}
+.allomas-nyerogep .terem-targy {
+  left:19%; top:39%; width:48%; height:24%; display:flex; overflow:hidden;
+  transform:skewX(5deg); border-radius:10%; background:#f7d8a1;
+}
+.terem-dob { flex:1; overflow:hidden; border-inline:1px solid #9a6d3f; }
+.terem-dob b { display:block; color:#b0272f; text-align:center; font:bold 1.8cqw/1.6 Georgia,serif; animation:terem-porges .48s linear infinite; }
+.terem-dob:nth-child(2) b { animation-duration:.37s }
+.terem-dob:nth-child(3) b { animation-duration:.55s }
+@keyframes terem-porges { to {transform:translateY(-75%)} }
+.allomas-crash .terem-targy {
+  left:13%; top:14%; width:72%; height:44%; border-radius:6%; overflow:hidden;
+  transform:skewY(-5deg);
+  background: repeating-linear-gradient(90deg,transparent 0 12%,#85225255 13%),
+    repeating-linear-gradient(0deg,#290d22 0 19%,#732a5255 20%);
+}
+.terem-gep {
+  position:absolute; width:43%; aspect-ratio:1.72; left:4%; bottom:6%;
+  background:var(--crash-kep) 52.3% 49.5% / 655.7% auto;
+  clip-path:polygon(0 95%,12% 77%,2% 53%,10% 47%,22% 52%,53% 29%,82% 20%,81% 1%,90% 9%,99% 54%,95% 68%,85% 55%,85% 80%,79% 97%,67% 100%,63% 88%,18% 96%);
+  animation:terem-repules 2.4s ease-in-out infinite alternate;
+}
+@keyframes terem-repules { to {transform:translate(112%,-55%) rotate(-8deg)} }
+@media (prefers-reduced-motion: reduce) { .terem-fenyek i {opacity:.3} }
+
+
+.jatek-rulett {
+  background-image: linear-gradient(180deg, transparent 6%, #0c302dfc 35%, #092522 84%, #301b18), var(--jatek-kep);
+}
+.rulett-kerek { display:block; height:auto; }
+.kaszino-unnep {
+  pointer-events:none; position:absolute; inset:0; z-index:4;
+  display:grid; place-items:center; opacity:0;
+  animation: kaszino-nyeres 2.4s ease-out both;
+}
+.kaszino-unnep strong {
+  text-align:center; padding:.45em 1.2em; border:1px solid #ffd47b; border-radius:.45em;
+  font:700 clamp(24px,4cqw,52px)/1.1 Georgia,serif; color:#ffedbb;
+  background:linear-gradient(145deg,#512737,#251423); box-shadow:0 0 32px #ffa72b70;
+}
+.kaszino-unnep strong span {display:block; font-size:.55em; margin:.35em 0;}
+.kaszino-unnep i {
+  position:absolute; left:50%; top:50%; width:.6cqw; aspect-ratio:1;
+  background:#ffd88a; box-shadow:0 0 7px #ffbd51; border-radius:50%;
+  animation:kaszino-szikra 1.4s ease-out both;
+}
+@keyframes kaszino-szikra {
+  from {transform:rotate(var(--irany)) translateY(-4cqw);opacity:0}
+  18% {opacity:1}
+  to {transform:rotate(var(--irany)) translateY(-19cqw) scale(.25);opacity:0}
+}
+@keyframes kaszino-nyeres {
+  0% {opacity:0;transform:scale(.92)}
+  15%,78% {opacity:1;transform:scale(1)}
+  100% {opacity:0;transform:scale(1.02)}
+}
+
+/* A kezelőszervek ugyanazt a sárgaréz peremet és zománcfelületet használják. */
+.kaszino-ikon {
+  width: 1.16em;
+  height: 1.16em;
+  display: inline-block;
+  flex: 0 0 auto;
+  vertical-align: -.2em;
+  margin-inline-end: .44em;
+  color: #ffda92;
+}
+.kaszino-erme { border: 0; width: 1.4em; height: 1.4em; }
+.kaszino-erme .kaszino-ikon { width: 100%; height: 100%; color: #86521d; margin: 0; }
+.kaszino :is(.kaszino-nav a,.kaszino-jatek-fejlec a,.kaszino-uzenet a,.kaszino-eredmeny a,
+  .kaszino-szabalyok summary,.kaszino-uzenet button,.kaszino-kapu button,.kaszino-belepes span) {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: .45em .95em;
+  border: 1px solid #aa8054;
+  border-radius: 6px 12px;
+  color: #ffe6b9;
+  background: linear-gradient(165deg, #423039, #211922 63%, #30212b);
+  box-shadow: inset 0 0 0 2px #19131a, inset 0 0 0 3px #8f6e493d, 0 2px 6px #0005;
+  text-decoration: none;
+}
+.kaszino .kaszino-szabalyok summary { margin-top: 6px; list-style: none; }
+.kaszino-szabalyok summary::-webkit-details-marker { display:none; }
+.kaszino-szabalyok summary::after { content:'⌄'; margin-left:.9em; }
+.kaszino-szabalyok[open] summary::after { transform:rotate(180deg); }
+.kaszino :is(.kaszino-nav a,.kaszino-jatek-fejlec a,summary,.kaszino-uzenet a):hover { border-color:#ffdc94; color:white; }
+.kaszino .kaszino-akciok button {
+  position:relative;
+  border:1px solid #e6bd77;
+  border-radius:8px 17px;
+  background:linear-gradient(155deg,#a12b65,#701641 44%,#4f1235 78%,#752148);
+  box-shadow:inset 0 0 0 2px #2c1723,inset 0 0 0 3px #ecc68070,0 3px 8px #0008;
+  text-shadow:0 1px 3px #15090f;
+}
+.kaszino .jatek-blackjack .kaszino-akciok button {
+  background:linear-gradient(155deg,#207b63,#125246 48%,#10382f);
+}
+.kaszino .kaszino-akciok button:not(:disabled):hover {
+  box-shadow:inset 0 0 0 2px #3a2526,inset 0 0 0 3px #ffe4a0,0 0 16px #f7c78866;
+}
+.kaszino button:not(:disabled):active { filter:brightness(1.13); }
+.kaszino .kaszino-akciok button:disabled {
+  color:#cbbcb6; background:linear-gradient(140deg,#48383c,#30262e);
+  border-color:#826b57; text-shadow:none;
+}
+.kaszino .kaszino-tetek button {
+  --zseton:#3d7069;
+  background:radial-gradient(circle, #211921 0 46%,#d1a96c 47% 50%,transparent 51%),
+    repeating-conic-gradient(from 15deg,var(--zseton) 0deg 42deg,#ecd5a2 42deg 60deg);
+  border:1px solid #9a7958;
+  border-radius:50%;
+  width:48px; height:48px; padding:0;
+  color:#fff1cf; font:bold 15px/1 Georgia,serif;
+  box-shadow:inset 0 0 0 2px #281e22,0 2px 4px #0009;
+}
+.kaszino-tetek button:nth-of-type(2) { --zseton:#842d47; }
+.kaszino-tetek button:nth-of-type(3) { --zseton:#484278; }
+.kaszino-tetek button:nth-of-type(4) { --zseton:#905726; }
+.kaszino .kaszino-tetek button[aria-pressed=true] {
+  outline:2px solid #fbd484; outline-offset:2px; box-shadow:0 0 12px #f3bb6a77;
+}
+.kaszino .kaszino-tetek button:focus-visible { outline:3px solid var(--fokusz); outline-offset:3px; }
+.rulett-tabla button { border-color:#a48253; background-image:linear-gradient(155deg,#ffffff14,transparent 58%,#0003); }
+.kaszino .rulett-tabla button[aria-pressed=true] {
+  box-shadow:inset 0 0 0 2px #8af6df,inset 0 -4px 0 #53c4b0; color:white;
+}
+.kaszino .rulett-kulso button { border-radius:4px 9px; }
+.nyerogep-cella .dob-jel, .nyerogep-cella.jel-2 .dob-jel {
+  display:block; width:78%; max-height:94%; aspect-ratio:1.55;
+  padding:0; border:0; border-radius:0;
+  background-color:transparent; background-size:1194% 1046%;
+  background-position:var(--jel-x) 27.1%; background-repeat:no-repeat;
+  mix-blend-mode:multiply;
+  mask-image:radial-gradient(ellipse farthest-side,#000 75%,transparent 100%);
+}
+.jel-0 { --jel-x:50.3%; }
+.jel-1 { --jel-x:62.6%; }
+.jel-2 { --jel-x:24.8%; }
+.jel-3 { --jel-x:37.5%; }
+.jel-4 { --jel-x:75.5%; }
+@media (max-width:480px) {
+  .jatek-blackjack .kaszino-akciok button { padding:.35em .16em; font-size:clamp(13px,3.8vw,16px); }
+  .jatek-blackjack .kaszino-akciok .kaszino-ikon { margin-inline-end:.22em; }
+}
+.kaszino .rulett-tabla button {
+  background-image:linear-gradient(145deg,#fff1,transparent 58%,#0003);
+  box-shadow:inset 0 1px 0 #ffe6bc26;
+}
+.rulett-kulso :is(.rulett-piros,.rulett-fekete)::before {
+  content:''; display:inline-block; width:.5em; height:.5em;
+  margin-right:.4em; transform:rotate(45deg); border:1px solid #ffdc9b;
+}
+.rulett-kulso .rulett-piros::before { background:#ea5260; }
+.rulett-kulso .rulett-fekete::before { background:#15131a; }
+
+
+.bj-osztott { display:inline-block; animation: bj-osztas .46s cubic-bezier(.16,.76,.23,1) backwards; }
+@keyframes bj-osztas {
+  from { opacity:0; transform:translate(24cqw,-12cqw) rotate(24deg) scale(.8); }
+  20% { opacity:1; }
+  82% { transform:translate(-.3cqw,.12cqw) rotate(-2deg); }
+  to { transform:none; }
+}
+.bj-fordul { animation:bj-felfed .48s ease both; }
+@keyframes bj-felfed {
+  0% { transform:perspective(260px) rotateY(90deg); filter:brightness(.5); }
+  100% { transform:perspective(260px) rotateY(0); filter:brightness(1); }
+}
+.bj-fogadas {
+  position:absolute; left:3%; top:48%; transform:translateY(-50%);
+  display:grid; justify-items:center; gap:5px; padding:.45em .7em;
+  border:1px solid #d5af6d80; border-radius:12px; background:#0b3732;
+  color:#ffe0a2; font:600 clamp(12px,1.35cqw,20px)/1.2 Georgia,serif;
+}
+.bj-zsetonok {display:flex; padding-right:.25em}
+.bj-zsetonok i {
+  display:grid; place-items:center; width:1.75em; aspect-ratio:1; margin-right:-.25em;
+  border-radius:50%; border:2px dashed #ffdda0; color:#fff1ca; background:#913057;
+  box-shadow:inset 0 0 0 2px #653148,0 2px 3px #00241e; font-style:normal;
+  animation:bj-zseton .25s ease-out backwards;
+}
+@keyframes bj-zseton {from {transform:translateY(12px) scale(.75);opacity:0}}
+.jatek-blackjack .kaszino-unnep strong {
+  background:linear-gradient(145deg,#126858,#0b352f); border-color:#ffe19a;
+  box-shadow:0 0 24px #48d6a177,0 0 42px #f6be6355;
+}
+@media (max-width:700px) {
+  .bj-fogadas {position:static;transform:none;display:flex;justify-content:center;align-items:center;justify-self:center}
+}
+
+.kaszino .takarito-bejarat {
+  position:absolute; left:55%; top:41%; width:7.8%; height:12%;
+  min-width:44px; min-height:44px; padding:0; border:0;
+  background:transparent; display:grid; place-items:center;
+}
+.takarito-kocsi {width:100%;height:100%;object-fit:contain;filter:drop-shadow(2px 3px 2px #140b0bc9)}
+.kaszino .takarito-bejarat:hover:not(:disabled) {box-shadow:none; filter:drop-shadow(0 0 5px #f4cb83)}
+.takarito-szoba {
+  box-sizing:border-box; width:min(390px,92vw); max-height:90svh; overflow:auto;
+  padding:22px; color:#ffeec9; background:linear-gradient(155deg,#173b39,#151520 80%);
+  border:1px solid #c69b5c; border-radius:15px; box-shadow:0 12px 70px #080710;
+}
+.takarito-szoba::backdrop {background:#100d16b8}
+.takarito-szoba h2 {color:#ffe2a1; font-family:Georgia,serif}
+.takarito-szoba p {margin:12px 0; font-size:.92rem}
+.kaszino .takarito-padlo {
+  display:grid; width:100%; min-height:125px; justify-items:center; align-content:center;
+  gap:4px; background:repeating-linear-gradient(125deg,#453537 0 36px,#68524c 37px,#3e3033 39px);
+}
+
+.kaszino .takarito-padlo {
+  position:relative; isolation:isolate; overflow:hidden; min-height:200px;
+  background:radial-gradient(ellipse at 50% 20%,#47564b,#232724 58%,#1d1719);
+}
+.takarito-reszlet { width:65%; max-height:155px; object-fit:contain; filter:drop-shadow(3px 6px 6px #100a0d99); }
+.takarito-padlo .takarito-por {position:absolute; bottom:17%; width:45%; height:9px; border-radius:50%; background:radial-gradient(ellipse,#d2b88a77,transparent 70%); animation:porfelho .4s ease-out both}
+@keyframes porfelho {from{opacity:0;transform:translateX(-22%) scale(.45)}40%{opacity:1}to{opacity:0;transform:translateX(18%) scale(1.2)}}
+.crash-kijelzo::before {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse at 10% 62%,#00b3ac52,transparent 51%),
+    radial-gradient(ellipse at 90% 18%,#ab337767,transparent 48%),
+    radial-gradient(circle at 23% 26%,#fff5cd 0 1px,transparent 2px),
+    radial-gradient(circle at 78% 39%,#cfffed 0 1px,transparent 2px);
+}
+.crash-muszer {
+  position:absolute; z-index:2; left:3%; top:4%; text-align:left; pointer-events:none;
+  display:grid; gap:.3em; font:500 clamp(10px,1.05cqw,15px)/1.2 system-ui,sans-serif;
+}
+.crash-muszer span {display:grid; color:#d5eee3; padding:.35em .6em; border-left:2px solid #65dfc6; background:#0b2028e6;}
+.crash-muszer b {color:#ffdc98; font-variant-numeric:tabular-nums}
+.crash-naplo {display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-bottom:12px}
+.crash-naplo select {font:inherit;background:#182b30;color:#ffdfab;border:1px solid #a87c50;border-radius:6px;padding:.45em}
+.crash-naplo div {display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.crash-naplo b {font-size:.77rem;padding:.24em .55em;border-radius:8px}
+.crash-naplo .siker {background:#164a43;color:#abf8d3}
+.crash-naplo .zuhant {background:#492334;color:#ffc2cb}
+.kaszino-hang {margin:0 0 10px}
+@media(max-width:500px){.crash-muszer{top:auto;bottom:2%;left:2%;right:2%;display:flex;justify-content:space-between}.crash-muszer span{display:block}.crash-muszer b{margin-left:.3em}}

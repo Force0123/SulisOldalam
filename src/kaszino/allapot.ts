@@ -1,3 +1,5 @@
+import { alap, boltiModositas } from '../bolt'
+import type { BoltMuvelet, Szemelyes } from '../bolt'
 import { blackjack, crashIdotartam, crashSzoro, jelek, kezertek, nyerogepSor, rulettSzoro, ujPakli, veletlenEgesz } from './szabalyok'
 import type { Jatek, Lap, RulettTet, Tet } from './szabalyok'
 
@@ -10,6 +12,7 @@ export type Kor = RulettKor | BlackjackKor | NyerogepKor | CrashKor
 export type Eredmeny = { kor: Kor; jovairas: number; uzenet: string; szoro?: number }
 
 export type Allapot = {
+  szemelyes?: Szemelyes
   repulesek?: { id: string; szoro: number; jovairas: number }[]
   verzio: number
   egyenleg: number
@@ -22,7 +25,7 @@ type Inditas = { tipus: 'inditas' } & (
 )
 
 type Dontes = { tipus: 'lap' | 'megall' | 'dupla' | 'begyujt'; id: string }
-export type Muvelet = Inditas | Dontes | { tipus: 'ujrakezd' } | { tipus: 'sepres' }
+export type Muvelet = BoltMuvelet | Inditas | Dontes | { tipus: 'ujrakezd' } | { tipus: 'sepres' }
 
 export const kezdetiAllapot: Allapot = { verzio: 0, egyenleg: 100_000, aktiv: null, eredmenyek: {} }
 export const minimumTet = 1000
@@ -139,14 +142,17 @@ function dontes(allapot: Allapot, muvelet: Dontes, most: number): Allapot {
 export function frissit(elozo: Allapot, most: number, muvelet?: Muvelet, vartVerzio?: number) {
   let allapot = elszamolLejart(elozo, most)
   if (muvelet && vartVerzio === elozo.verzio) {
-    if (muvelet.tipus === 'inditas') allapot = ujKor(allapot, muvelet, most)
+    if (muvelet.tipus === 'bolt') {
+      const uj = boltiModositas(allapot.szemelyes ?? alap, allapot.egyenleg, muvelet)
+      if (uj) allapot = { ...allapot, ...uj }
+    } else if (muvelet.tipus === 'inditas') allapot = ujKor(allapot, muvelet, most)
     else if (muvelet.tipus === 'sepres') {
       if (!allapot.aktiv && allapot.egyenleg < minimumTet) {
         allapot = { ...allapot, egyenleg: allapot.egyenleg + sepresDija }
       }
     }
     else if (muvelet.tipus !== 'ujrakezd') allapot = dontes(allapot, muvelet, most)
-    else if (!allapot.aktiv && allapot.egyenleg < minimumTet) allapot = kezdetiAllapot
+    else if (!allapot.aktiv && allapot.egyenleg < minimumTet) allapot = { ...kezdetiAllapot, szemelyes: allapot.szemelyes }
   }
   return allapot === elozo ? elozo : { ...allapot, verzio: elozo.verzio + 1 }
 }
@@ -209,7 +215,8 @@ export async function taroltAllapot(muvelet?: Muvelet, vartVerzio?: number) {
         legutobbi = eredmeny.allapot
         return { ...eredmeny, ideiglenes: false }
       }
-    } catch {
+    } catch (hiba) {
+      if (muvelet?.tipus === 'bolt') throw hiba
       tartalek = true
     }
   }
@@ -224,10 +231,12 @@ export async function taroltAllapot(muvelet?: Muvelet, vartVerzio?: number) {
       }
     } catch { /* A megnyitott oldal memóriájában folytatjuk. */ }
     const allapot = frissit(elozo, Date.now(), muvelet, vartVerzio)
-    legutobbi = allapot
     let ideiglenes = false
-    try { localStorage.setItem(tartalekKulcs, JSON.stringify(allapot)) } catch { ideiglenes = true }
+    try { localStorage.setItem(tartalekKulcs, JSON.stringify(allapot)) } catch (hiba) { if (muvelet?.tipus === 'bolt') throw hiba; ideiglenes = true }
+    legutobbi = allapot
     return { allapot, valtozott: allapot !== elozo, ideiglenes }
   }
+  if (muvelet?.tipus === 'bolt' && !navigator.locks) throw new Error('A biztonságos mentés nem elérhető.')
   return navigator.locks ? navigator.locks.request(tartalekKulcs, ment) : ment()
 }
+

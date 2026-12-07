@@ -65,6 +65,7 @@ export function usePenztarca() {
       setHiba(false)
       setIdeiglenes(friss.ideiglenes)
       if (friss.valtozott) csatorna.current?.postMessage(friss.allapot.verzio)
+      return friss.allapot
     } catch {
       setHiba(true)
     } finally {
@@ -75,3 +76,4 @@ export function usePenztarca() {
 
   return { allapot, hiba, ideiglenes, folyamatban, vegrehajt, beolvas }
 }
+

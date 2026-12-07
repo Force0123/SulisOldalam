@@ -1,0 +1,525 @@
+.fooldal {
+  min-height: 100svh;
+  --papir: #fffaf0;
+  --vonal: #a77750;
+  --gomb: #613f70;
+  --betu: #302638;
+  --polc: #bd855c;
+}
+.fooldal .logo,
+.fooldal .alcim,
+.fooldal .fooldal-lab,
+.bolt-minta {
+  color: var(--tinta);
+}
+.fooldal .fooldal-lab,
+.fooldal .alcim {
+  width: fit-content;
+  margin-inline: auto;
+  border-radius: 10px;
+  padding: 3px 10px;
+  background: color-mix(in srgb, var(--tinta) 0%, transparent);
+}
+.fooldal:has(.bolt-minta) .ecset {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--vonal);
+  background: var(--papir);
+  color: var(--gomb);
+  cursor: pointer;
+}
+.berendezes {
+  max-width: 1450px;
+  margin: auto;
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(62px, 1fr) repeat(2, minmax(0, 7fr)) minmax(
+      62px,
+      1fr
+    );
+  grid-template-areas: 'h0 fej fej h1' 'h2 lap lap h3' '. h4 h5 .';
+  gap: 12px;
+}
+.berendezes[data-polc='false'] {
+  display: block;
+}
+.berendezes[data-polc='false'] .diszhely {
+  display: none;
+}
+.berendezes .kartyak {
+  grid-area: lap;
+  width: 100%;
+}
+.fooldal-fejlec {
+  grid-area: fej;
+}
+.diszhely {
+  display: grid;
+  place-items: center;
+  min-height: 74px;
+  position: relative;
+  pointer-events: none;
+}
+.diszhely:has(button) {
+  pointer-events: auto;
+}
+.diszhely button {
+  cursor: pointer;
+  background: var(--papir);
+  color: var(--gomb);
+  border: 2px dashed var(--vonal);
+  border-radius: 14px;
+  width: 54px;
+  height: 54px;
+  font-size: 26px;
+}
+.diszhely:has(.diszrajz)::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  width: clamp(48px, 80%, 88px);
+  height: 8px;
+  background: var(--polc);
+  border-radius: 3px;
+  box-shadow: 0 4px 2px #241e292b;
+}
+.diszrajz {
+  position: relative;
+  display: inline-block;
+  width: 65px;
+  height: 65px;
+  max-width: 100%;
+  background-image: url('./assets/bolt/diszek.png');
+  background-size: 400% 200%;
+  background-repeat: no-repeat;
+}
+.d-monstera {
+  background-position: 33.333% 0;
+}
+.d-gomba {
+  background-position: 66.667% 0;
+}
+.d-lava {
+  background-position: 100% 0;
+}
+.d-akvarium {
+  background-position: 0 100%;
+}
+.d-csillag {
+  background-position: 33.333% 100%;
+}
+.d-beka {
+  background-position: 66.667% 100%;
+}
+.termeklista .diszrajz {
+  width: 32px;
+  height: 32px;
+  flex: none;
+}
+.bolt-minta .diszrajz {
+  width: 138px;
+  height: 138px;
+}
+.d-akvarium::after {
+  content: '';
+  position: absolute;
+  right: 20%;
+  bottom: 32%;
+  width: 5%;
+  aspect-ratio: 1;
+  border: 1px solid #fff9;
+  border-radius: 50%;
+  animation: buborek 4s infinite;
+}
+@keyframes buborek {
+  from {
+    transform: translateY(4px);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-13px);
+    opacity: 0;
+  }
+}
+.lerakas {
+  position: sticky;
+  top: 6px;
+  z-index: 4;
+  width: fit-content;
+  margin: auto;
+  padding: 6px 12px;
+  color: var(--betu);
+  background: var(--papir);
+  border-radius: 12px;
+  box-shadow: 0 2px 12px #2223;
+}
+.lerakas [draggable] {
+  display: inline-flex;
+  vertical-align: middle;
+  cursor: grab;
+}
+.boltablak {
+  box-sizing: border-box;
+  width: min(760px, 94vw);
+  max-height: 90svh;
+  padding: 0;
+  border: 1px solid var(--vonal);
+  border-radius: 20px;
+  background: var(--papir);
+  color: var(--betu);
+  text-align: left;
+  box-shadow: 0 24px 80px #18122655;
+}
+.boltablak[open] {
+  display: flex;
+  flex-direction: column;
+}
+.boltablak::backdrop {
+  background: #1d192a90;
+}
+.boltablak header,
+.boltablak [role='tablist'] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 18px;
+}
+.boltablak header h2 {
+  flex: 1;
+  font:
+    900 clamp(22px, 4vw, 36px) 'Londrina Solid',
+    sans-serif;
+  margin: 0;
+  color: inherit;
+}
+.boltablak header strong {
+  font-size: 14px;
+}
+.boltablak button,
+.lerakas button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--vonal);
+  color: var(--betu);
+  background: var(--papir);
+  border-radius: 9px;
+  padding: 7px 10px;
+}
+.boltablak button:disabled {
+  opacity: 0.68;
+  cursor: default;
+}
+.boltablak [role='tablist'] {
+  padding-block: 0 12px;
+  border-bottom: 1px solid var(--vonal);
+}
+.boltablak [aria-selected='true'],
+.boltablak article > button:not(:disabled) {
+  background: var(--gomb);
+  color: white;
+}
+.boltablak section {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(155px, 36%) 1fr;
+}
+.termeklista,
+.boltablak article {
+  overflow: auto;
+  padding: 14px;
+}
+.termeklista {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+}
+.termeklista button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+}
+.termeklista [aria-pressed='true'] {
+  outline: 2px solid var(--gomb);
+  outline-offset: -2px;
+}
+.termeklista i {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #9996;
+  border-radius: 7px;
+  font: 18px sans-serif;
+  flex: none;
+}
+.termeklista small {
+  display: block;
+  font-size: 12px;
+}
+.boltablak article h3 {
+  margin: 18px 0 4px;
+  font:
+    900 28px 'Londrina Solid',
+    sans-serif;
+}
+.boltablak article p {
+  margin: 6px 0;
+}
+.boltablak article button {
+  margin: 4px 4px 4px 0;
+}
+.bolt-minta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #80808055;
+  border-radius: 14px;
+  min-height: 175px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.mintalogo {
+  font:
+    900 clamp(22px, 4vw, 38px) 'Londrina Solid',
+    sans-serif;
+}
+.mintakartya {
+  border: 3px solid var(--vonal);
+  border-radius: 8px;
+  padding: 10px;
+  background: center/cover url('./assets/roplabda-hatter.png');
+  color: white;
+  text-shadow: 0 1px 3px black;
+  font:
+    bold 17px 'Pixelify Sans',
+    sans-serif;
+}
+.pngeditor input {
+  max-width: 100%;
+}
+.kivagas {
+  display: flex;
+  gap: 8px;
+}
+.kivagas figure {
+  margin: 5px 0;
+}
+.kivagas img {
+  width: 100%;
+  height: 60px;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.kivagas figure + figure img {
+  aspect-ratio: 9/16;
+}
+[data-vilag='dzsungel'] {
+  --papir: #eff4d9;
+  --vonal: #739453;
+  --gomb: #295637;
+  --polc: #85613e;
+  --betu: #203e27;
+}
+[data-vilag='sark'] {
+  --papir: #edf8ff;
+  --vonal: #81b2cb;
+  --gomb: #285777;
+  --polc: #d2f3ff;
+  --betu: #163951;
+}
+.fooldal:is([data-vilag='dzsungel'], [data-vilag='sark']) {
+  position: relative;
+  isolation: isolate;
+}
+[data-vilag='dzsungel'] :is(.logo, .mintalogo) {
+  position: relative;
+  color: #fff4bb;
+  text-shadow:
+    1px 3px #41673c,
+    2px 5px #254d34;
+}
+[data-vilag='dzsungel'] :is(.logo > span, .mintalogo)::after {
+  content: '';
+  position: absolute;
+  inset: 10% -3% 3%;
+  border: 3px solid #79a85c;
+  border-top-color: transparent;
+  border-left-color: transparent;
+  border-radius: 50%;
+  transform: rotate(-13deg);
+  pointer-events: none;
+}
+.logo > span {
+  position: relative;
+}
+[data-vilag='dzsungel'] .thunder {
+  box-shadow: inset 0 0 0 3px #83a65d;
+  background: #325e3a;
+}
+[data-vilag='dzsungel'] .kartya {
+  border-color: #748447 #785b39 #513d2b;
+  box-shadow: 0 3px 0 #453e25;
+}
+[data-vilag='sark'] :is(.logo, .mintalogo) {
+  color: #e6fcff;
+  text-shadow:
+    0 2px #72bbd9,
+    0 4px #447d9e,
+    0 5px 6px #203957;
+}
+[data-vilag='sark'] :is(.logo > span, .mintalogo)::after {
+  content: '';
+  position: absolute;
+  bottom: -0.1em;
+  left: 8%;
+  width: 82%;
+  height: 0.18em;
+  background: linear-gradient(#edfbff, #81c5dc);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    91% 15%,
+    88% 90%,
+    85% 12%,
+    55% 8%,
+    51% 100%,
+    48% 12%,
+    16% 12%,
+    13% 78%,
+    10% 12%
+  );
+  pointer-events: none;
+}
+.mintalogo {
+  position: relative;
+}
+[data-vilag='sark'] .thunder {
+  box-shadow: inset 0 0 0 3px #c5efff;
+  background: #5288a4;
+}
+[data-vilag='sark'] .kartya {
+  border-color: white #b6e4f2 #7fb7d2;
+  box-shadow: 0 3px 0 #5382a2;
+}
+[data-vilag='dzsungel'].fooldal::before,
+[data-vilag='sark'].fooldal::before,
+[data-vilag='dzsungel'].bolt-minta::before,
+[data-vilag='sark'].bolt-minta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+[data-vilag='sark']::before {
+  background: radial-gradient(circle, #fff9 1px, transparent 2px) 0 0/73px 87px;
+  animation: snees 16s linear infinite;
+}
+@keyframes snees {
+  to {
+    background-position: 0 87px;
+  }
+}
+.fooldal:not([data-vilag='alap']) :is(.fooldal-lab, .alcim) {
+  background: #173340a8;
+  color: white;
+}
+@media (max-width: 900px) {
+  .berendezes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas: 'fej fej fej' 'lap lap lap' 'h0 h1 h2' 'h3 h4 h5';
+  }
+  .diszhely {
+    min-width: 0;
+  }
+}
+@media (max-width: 600px) {
+  .boltablak {
+    width: calc(100vw - 12px);
+    max-width: 100%;
+    height: 94svh;
+    max-height: 94svh;
+  }
+  .boltablak section {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .termeklista {
+    display: flex;
+    overflow-x: auto;
+    padding: 9px;
+  }
+  .termeklista button {
+    flex: none;
+  }
+  .boltablak header,
+  .boltablak [role='tablist'] {
+    padding-inline: 10px;
+  }
+  .boltablak [role='tablist'] {
+    gap: 3px;
+  }
+  .bolt-minta {
+    min-height: 145px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fooldal::before,
+  .bolt-minta::before,
+  .diszrajz::after {
+    animation: none !important;
+  }
+}
+.fooldal[data-hatter='png'][data-vilag='alap']
+  :is(.logo, .alcim, .fooldal-lab) {
+  background: #fffffff2;
+  border-radius: 12px;
+  padding-inline: 8px;
+  color: #292330;
+}
+[data-vilag='dzsungel'].fooldal::after,
+[data-vilag='dzsungel'].bolt-minta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(
+      circle at 2% 48%,
+      #fffdb5 1px,
+      #e6ff7955 3px,
+      transparent 7px
+    ),
+    radial-gradient(circle at 96% 28%, #ffffce 2px, transparent 6px),
+    radial-gradient(circle at 6% 82%, #faffab 1px, transparent 5px),
+    repeating-conic-gradient(
+      from 147deg at 78% -15%,
+      transparent 0deg 7deg,
+      #f6ffac12 8deg 10deg,
+      transparent 11deg 20deg
+    );
+  animation: liget 6s ease-in-out infinite alternate;
+}
+@keyframes liget {
+  to {
+    opacity: 0.42;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-vilag='dzsungel'].fooldal::after,
+  [data-vilag='dzsungel'].bolt-minta::after {
+    animation: none;
+  }
+}

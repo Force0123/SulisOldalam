@@ -129,44 +129,6 @@
   }
 }
 
-/* ---------- Rólam ---------- */
-
-.rolam-banner {
-  background: linear-gradient(120deg, #fff0e6 0%, #ffe4ef 100%);
-  gap: 18px;
-}
-
-.rolam-cim {
-  font-family: 'Londrina Solid', system-ui, sans-serif;
-  font-weight: 900;
-  font-size: clamp(40px, 4.6vw, 64px);
-  color: #2b1d3a;
-}
-
-.rolam-integetes {
-  font-size: clamp(36px, 4vw, 54px);
-  transform-origin: 70% 80%;
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .kartya:hover .rolam-integetes {
-    animation: integet 0.9s ease-in-out infinite;
-  }
-}
-
-@keyframes integet {
-  0%,
-  100% {
-    transform: rotate(0);
-  }
-  25% {
-    transform: rotate(18deg);
-  }
-  75% {
-    transform: rotate(-12deg);
-  }
-}
-
 /* ---------- Hamarosan (helykitöltő) ---------- */
 
 .hamarosan-cim {

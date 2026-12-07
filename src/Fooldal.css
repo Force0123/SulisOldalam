@@ -1,13 +1,192 @@
 .fooldal {
   width: 100%;
-  max-width: 1280px;
   margin: 0 auto;
   padding: 0 24px 40px;
   box-sizing: border-box;
 }
 
+.fooldal-eszkozok {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-top: 16px;
+  font-size: 15px;
+}
+
+.testreszabas {
+  position: relative;
+  z-index: 1;
+  text-align: left;
+}
+
+.fooldal-egyenleg {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #ded5e7;
+  border-radius: 12px;
+  color: #271b33;
+  font-weight: 650;
+}
+
+.testreszabas summary {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ded5e7;
+  border-radius: 50%;
+  color: #472e60;
+  background: #f5effa;
+  cursor: pointer;
+  list-style: none;
+}
+
+.testreszabas summary::-webkit-details-marker {
+  display: none;
+}
+
+.testreszabas-ecset {
+  position: relative;
+  display: block;
+  width: 8px;
+  height: 23px;
+  transform: rotate(38deg);
+}
+
+.testreszabas-ecset::before,
+.testreszabas-ecset::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+}
+
+.testreszabas-ecset::before {
+  inset: 0 2px auto;
+  height: 15px;
+  border-radius: 4px 4px 1px 1px;
+}
+
+.testreszabas-ecset::after {
+  inset: auto 0 0;
+  height: 8px;
+  border-radius: 55% 50% 65% 10%;
+}
+
+.testreszabas summary:hover,
+.testreszabas[open] summary {
+  background: #eadbf5;
+}
+
+.testreszabas-panel {
+  position: absolute;
+  left: 0;
+  margin-top: 8px;
+  width: 260px;
+  height: 144px;
+  max-width: calc(100vw - 48px);
+  box-sizing: border-box;
+  border: 1px solid #ded5e7;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 6px 20px #2b1d3a24;
+}
+
+.fooldal-penztarca {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+  text-align: right;
+  min-width: 0;
+}
+
+.fooldal-egyenleg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fffaf0;
+  border-color: #efdfb9;
+  overflow-wrap: anywhere;
+}
+
+.fooldal-zseton-sugo {
+  position: relative;
+  z-index: 2;
+  flex: none;
+}
+
+.fooldal-zseton-sugo summary {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #b38443;
+  border-radius: 50%;
+  background: #fff3d4;
+  color: #623e12;
+  font: bold 16px Georgia, serif;
+  list-style: none;
+  cursor: pointer;
+}
+
+.fooldal-zseton-sugo summary::-webkit-details-marker {
+  display: none;
+}
+
+.fooldal-zseton-sugo summary:hover,
+.fooldal-zseton-sugo[open] summary {
+  background: #f8e5b7;
+}
+
+.fooldal-zseton-sugo summary:focus-visible {
+  outline: 3px solid #2f6bd6;
+  outline-offset: 3px;
+}
+
+.fooldal-zseton-sugo-panel {
+  position: absolute;
+  top: calc(100% + 15px);
+  right: -12px;
+  box-sizing: border-box;
+  width: min(320px, calc(100vw - 48px));
+  padding: 14px 16px;
+  border: 1px solid #efdfb9;
+  border-radius: 12px;
+  background: #fffcf6;
+  box-shadow: 0 6px 20px #2b1d3a24;
+  text-align: left;
+  font-weight: 400;
+}
+
+.fooldal-zseton-sugo-panel h2 {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.fooldal-zseton-sugo-panel p + p {
+  margin-top: 8px;
+}
+
+.fooldal-zseton-ikon {
+  flex: none;
+  width: 0.9em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px dashed #7b4d00;
+  background: #f4c767;
+  box-shadow: inset 0 0 0 2px #fff0bd;
+}
+
+.fooldal-penztarca-ujra {
+  font: inherit;
+  cursor: pointer;
+}
+
 .fooldal-fejlec {
-  padding: 44px 0 36px;
+  padding: 26px 0 36px;
 }
 
 .logo {
@@ -17,22 +196,65 @@
   gap: 0.16em;
   font-family: 'Londrina Solid', system-ui, sans-serif;
   font-weight: 900;
-  font-size: clamp(52px, 8vw, 92px);
+  font-size: clamp(38px, 12vw, 52px);
   line-height: 1;
   letter-spacing: 0.01em;
   color: #111;
 }
 
-.logo-labda {
+.thunder {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: max(44px, 0.52em);
+  height: max(44px, 0.52em);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.thunder img {
+  display: block;
   width: 0.52em;
   height: 0.52em;
   image-rendering: pixelated;
-  transform: translateY(0.1em);
-  transition: transform 0.4s ease;
+  pointer-events: none;
 }
 
-.logo:hover .logo-labda {
-  transform: translateY(0.1em) rotate(360deg);
+.thunder .thunder-repulo {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 2;
+  opacity: 0;
+}
+
+.thunder-helyorzo {
+  opacity: 0;
+}
+
+.thunder:focus-visible,
+.testreszabas summary:focus-visible {
+  outline: 3px solid #2f6bd6;
+  outline-offset: 3px;
+}
+
+@media (min-width: 621px) {
+  .logo {
+    font-size: clamp(52px, 8vw, 92px);
+  }
+}
+
+@media (max-width: 380px) {
+  .fooldal {
+    padding-inline: 16px;
+  }
+
+  .testreszabas-panel {
+    max-width: calc(100vw - 32px);
+  }
 }
 
 .alcim {
@@ -43,7 +265,8 @@
 
 .kartyak {
   list-style: none;
-  margin: 0;
+  max-width: 1232px;
+  margin: 0 auto;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -86,9 +309,12 @@
   }
 }
 
-.kartya-hamarosan {
-  border-color: #e2e0e6;
+.kartya-inaktiv {
   cursor: default;
+}
+
+.kartya-inaktiv:has(.hamarosan-banner) {
+  border-color: #e2e0e6;
 }
 
 .fooldal-lab {

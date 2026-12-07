@@ -25,15 +25,6 @@ export const RoplabdaBanner = () => (
   </div>
 )
 
-export const RolamBanner = () => (
-  <div className="banner rolam-banner">
-    <span className="rolam-integetes" aria-hidden="true">
-      👋
-    </span>
-    <span className="rolam-cim">Rólam</span>
-  </div>
-)
-
 type HamarosanProps = {
   cim: string
   hatter: string

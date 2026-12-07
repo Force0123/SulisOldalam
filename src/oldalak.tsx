@@ -1,15 +1,24 @@
 import type { ReactNode } from 'react'
-import { HamarosanBanner, KaszinoBanner, RolamBanner, RoplabdaBanner } from './Bannerek'
+import { HamarosanBanner, KaszinoBanner, RoplabdaBanner } from './Bannerek'
 
 // Az összes fül/oldal listája a főoldalon.
 // Új oldal hozzáadása: írj ide egy új elemet. Ha van `utvonal`, a kártya
-// kattintható; ha nincs, "Hamarosan" kártyaként jelenik meg.
+// kattintható; ha nincs, a kártya csak a bannert jeleníti meg.
 export type Oldal = {
   id: string
   cim: string
   utvonal?: string
   banner: ReactNode
 }
+
+const titkosBanner = (
+  <HamarosanBanner
+    cim="???"
+    hatter="repeating-linear-gradient(45deg, #f6f6f6 0 14px, #efefef 14px 28px)"
+    szin="#9a9a9a"
+    diszek={['🔒', '❓']}
+  />
+)
 
 export const oldalak: Oldal[] = [
   {
@@ -32,16 +41,9 @@ export const oldalak: Oldal[] = [
     ),
   },
   {
-    id: 'trandropi',
-    cim: 'Trandropi',
-    banner: (
-      <HamarosanBanner
-        cim="Trandropi"
-        hatter="linear-gradient(135deg, #e3f6ff 0%, #f3e9ff 100%)"
-        szin="#2b2d6e"
-        diszek={['✨', '🌀', '⭐', '💫']}
-      />
-    ),
+    id: 'hamarosan-1',
+    cim: 'Titkos projekt',
+    banner: titkosBanner,
   },
   {
     id: 'kaszino',
@@ -50,21 +52,13 @@ export const oldalak: Oldal[] = [
     banner: <KaszinoBanner />,
   },
   {
-    id: 'rolam',
-    cim: 'Rólam',
-    utvonal: '/Bio',
-    banner: <RolamBanner />,
+    id: 'hamarosan-2',
+    cim: 'Titkos projekt',
+    banner: titkosBanner,
   },
   {
     id: 'titok',
     cim: 'Titkos projekt',
-    banner: (
-      <HamarosanBanner
-        cim="???"
-        hatter="repeating-linear-gradient(45deg, #f6f6f6 0 14px, #efefef 14px 28px)"
-        szin="#9a9a9a"
-        diszek={['🔒', '❓']}
-      />
-    ),
+    banner: titkosBanner,
   },
 ]

@@ -83,7 +83,8 @@ function osztoKore(allapot: Allapot, kor: BlackjackKor) {
 function ujKor(allapot: Allapot, muvelet: Inditas, most: number): Allapot {
   if (!Number.isSafeInteger(muvelet.tet) || muvelet.tet < 10 || muvelet.tet % 10 !== 0) return allapot
   if (allapot.aktiv || allapot.egyenleg < muvelet.tet * 100) return allapot
-  const alap = { id: crypto.randomUUID(), tet: muvelet.tet, indult: most }
+  const azonosito = crypto.getRandomValues(new Uint32Array(4))
+  const alap = { id: Array.from(azonosito, n => n.toString(16).padStart(8, '0')).join(''), tet: muvelet.tet, indult: most }
   const terhelt = { ...allapot, egyenleg: allapot.egyenleg - muvelet.tet * 100 }
   switch (muvelet.jatek) {
     case 'rulett':
@@ -169,11 +170,12 @@ function adatbazis() {
       kapcsolat = undefined
       reject(keres.error)
     }
+    keres.onblocked = () => reject(new Error('A zsetonadatbázis foglalt.'))
   })
   return kapcsolat
 }
 
-export async function taroltAllapot(muvelet?: Muvelet, vartVerzio?: number) {
+async function adatbazisAllapot(muvelet?: Muvelet, vartVerzio?: number) {
   const adat = await adatbazis()
   return new Promise<{ allapot: Allapot; valtozott: boolean }>((resolve, reject) => {
     // Egy readwrite tranzakció olvas, ellenőrzi a kört és ír. A lapok sorban kapják meg a tárolót.
@@ -191,4 +193,41 @@ export async function taroltAllapot(muvelet?: Muvelet, vartVerzio?: number) {
     tranzakcio.oncomplete = () => resolve({ allapot, valtozott })
     tranzakcio.onabort = () => reject(tranzakcio.error)
   })
+}
+
+const tartalekKulcs = 'sulisoldalam-kaszino-tartalek'
+let tartalek = false
+let legutobbi = kezdetiAllapot
+
+export async function taroltAllapot(muvelet?: Muvelet, vartVerzio?: number) {
+  if (!tartalek) {
+    try {
+      // Ha már van tartalék mentés, folytassuk ugyanazt a pénztárcát.
+      try { tartalek = localStorage.getItem(tartalekKulcs) !== null } catch { /* IndexedDB még elérhető lehet. */ }
+      if (!tartalek) {
+        const eredmeny = await adatbazisAllapot(muvelet, vartVerzio)
+        legutobbi = eredmeny.allapot
+        return { ...eredmeny, ideiglenes: false }
+      }
+    } catch {
+      tartalek = true
+    }
+  }
+
+  const ment = () => {
+    let elozo = legutobbi
+    try {
+      const mentett = localStorage.getItem(tartalekKulcs)
+      if (mentett) {
+        const allapot: Allapot = JSON.parse(mentett)
+        if (allapot.verzio >= elozo.verzio) elozo = allapot
+      }
+    } catch { /* A megnyitott oldal memóriájában folytatjuk. */ }
+    const allapot = frissit(elozo, Date.now(), muvelet, vartVerzio)
+    legutobbi = allapot
+    let ideiglenes = false
+    try { localStorage.setItem(tartalekKulcs, JSON.stringify(allapot)) } catch { ideiglenes = true }
+    return { allapot, valtozott: allapot !== elozo, ideiglenes }
+  }
+  return navigator.locks ? navigator.locks.request(tartalekKulcs, ment) : ment()
 }

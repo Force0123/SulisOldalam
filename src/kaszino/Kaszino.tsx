@@ -34,6 +34,7 @@ export default function Kaszino() {
             <button type="button" onClick={penztarca.beolvas}><KaszinoIkon nev="ujra" />Újrapróbálás</button>
           </p>
         )}
+        {penztarca.ideiglenes && <p className="kaszino-uzenet" role="status">A zsetonokat ezen a lapon használhatod. Frissítéskor az egyenleg újraindul.</p>}
         <Outlet context={{ ...penztarca, kapuNyitva, kaputNyit } satisfies KaszinoAdatok} />
         {penztarca.allapot && !penztarca.allapot.aktiv && penztarca.allapot.egyenleg < minimumTet && (
           <p className="kaszino-uzenet kaszino-ujrakezd">

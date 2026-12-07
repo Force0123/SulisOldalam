@@ -6,6 +6,7 @@ import type { Allapot, Muvelet } from './allapot'
 export function usePenztarca() {
   const [allapot, setAllapot] = useState<Allapot>()
   const [hiba, setHiba] = useState(false)
+  const [ideiglenes, setIdeiglenes] = useState(false)
   const [folyamatban, setFolyamatban] = useState(false)
   const csatorna = useRef<BroadcastChannel>(null)
   const iras = useRef(false)
@@ -15,6 +16,7 @@ export function usePenztarca() {
       const friss = await taroltAllapot()
       setAllapot((elozo) => elozo && elozo.verzio > friss.allapot.verzio ? elozo : friss.allapot)
       setHiba(false)
+      setIdeiglenes(friss.ideiglenes)
       if (friss.valtozott) csatorna.current?.postMessage(friss.allapot.verzio)
     } catch {
       setHiba(true)
@@ -23,8 +25,10 @@ export function usePenztarca() {
 
   useEffect(() => {
     if ('BroadcastChannel' in window) {
-      csatorna.current = new BroadcastChannel('sulisoldalam-kaszino')
-      csatorna.current.onmessage = beolvas
+      try {
+        csatorna.current = new BroadcastChannel('sulisoldalam-kaszino')
+        csatorna.current.onmessage = beolvas
+      } catch { /* A frissítés csatorna nélkül is működik. */ }
     }
     const amikorLathato = () => {
       if (!document.hidden) void beolvas()
@@ -59,6 +63,7 @@ export function usePenztarca() {
       const friss = await taroltAllapot(muvelet, allapot.verzio)
       setAllapot((elozo) => elozo && elozo.verzio > friss.allapot.verzio ? elozo : friss.allapot)
       setHiba(false)
+      setIdeiglenes(friss.ideiglenes)
       if (friss.valtozott) csatorna.current?.postMessage(friss.allapot.verzio)
     } catch {
       setHiba(true)
@@ -68,5 +73,5 @@ export function usePenztarca() {
     }
   }
 
-  return { allapot, hiba, folyamatban, vegrehajt, beolvas }
+  return { allapot, hiba, ideiglenes, folyamatban, vegrehajt, beolvas }
 }

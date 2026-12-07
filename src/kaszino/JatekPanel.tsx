@@ -234,7 +234,7 @@ export function JatekPanel({ jatek, penztarca, egyenleg }: PanelAdatok) {
 
   return (
     <>
-      <div onClickCapture={hang.felold} className={`kaszino-jelenet jatek-jelenet jatek-${jatek}`} style={{ '--jatek-kep': `url(${kepek[jatek]})` } as CSSProperties}>
+      <div onClickCapture={() => hang.felold()} className={`kaszino-jelenet jatek-jelenet jatek-${jatek}`} style={{ '--jatek-kep': `url(${kepek[jatek]})` } as CSSProperties}>
         {egyenleg}
         {eredmeny && eredmeny.jovairas > eredmeny.kor.tet * 100 && (
           <div className="kaszino-unnep" key={eredmeny.kor.id} aria-hidden="true" style={eredmeny.kor.jatek === 'blackjack' ? { animationDelay: (650 + Math.max(0, eredmeny.kor.oszto.length - 2) * 220) + 'ms' } : undefined}>
@@ -264,7 +264,7 @@ export function JatekPanel({ jatek, penztarca, egyenleg }: PanelAdatok) {
           )}
         </div>
       </div>
-      <div className="kaszino-vezerles">
+      <div className="kaszino-vezerles" onClickCapture={() => hang.felold()}>
         <div className="kaszino-tetek" aria-label="Tét zsetonban" role="group">
           <span>Tét</span>
           {tetek.map((ertek) => (

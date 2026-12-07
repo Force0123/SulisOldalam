@@ -7,10 +7,12 @@ export function useJatekHang(kor?: Kor, eredmeny?: Eredmeny) {
   })
   const hang = useRef<AudioContext | null>(null)
   const elozo = useRef<{ id?: string; lapok?: number; lezart?: string } | null>(null)
-  function felold() {
-    if (nemitva || !window.AudioContext) return
+  function felold(engedelyezett = !nemitva) {
+    if (!engedelyezett) return
     try {
-      hang.current ??= new AudioContext()
+      const HangKornyezet = window.AudioContext ?? (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+      if (!HangKornyezet) return
+      hang.current ??= new HangKornyezet()
       if (hang.current.state === 'suspended') void hang.current.resume().catch(() => {})
     } catch { /* Hangkimenet nélkül is játszható. */ }
   }
@@ -94,6 +96,8 @@ export function useJatekHang(kor?: Kor, eredmeny?: Eredmeny) {
 
   function valt() {
     const uj = !nemitva
+    if (!uj) felold(true)
+    else if (hang.current) void hang.current.suspend().catch(() => {})
     setNemitva(uj)
     try { localStorage.setItem('kaszino-nema', uj ? '1' : '0') } catch { /* Helyi beállítás. */ }
   }

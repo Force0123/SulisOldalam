@@ -1,0 +1,484 @@
+/* ================================================================ közös */
+.fooldal:not([data-vilag='alap']) {
+  position: relative;
+  isolation: isolate;
+}
+.diszlet {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+}
+.diszlet > * {
+  position: absolute;
+}
+[data-vilag='ur']::before,
+[data-vilag='ur']::after,
+[data-vilag='kozepkor']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ================================================================ világűr */
+[data-vilag='ur'] {
+  --papir: #171c36;
+  --vonal: #6c7ae0;
+  --gomb: #8a5cff;
+  --betu: #e8ebff;
+}
+[data-vilag='ur']::before {
+  background:
+    radial-gradient(circle, #fff 1px, transparent 1.6px) 0 0 / 97px 113px,
+    radial-gradient(circle, #cfe3ff 1px, transparent 1.5px) 40px 60px / 151px 139px,
+    radial-gradient(circle, #ffe9b3 1.3px, transparent 2px) 70px 20px / 211px 187px;
+  animation: csillagfeny 4s ease-in-out infinite alternate;
+}
+[data-vilag='ur']::after {
+  background: radial-gradient(circle, #fff 0.8px, transparent 1.3px) 20px 30px / 61px 71px;
+  opacity: 0.5;
+  animation: csillagfeny 5.3s ease-in-out infinite alternate-reverse;
+}
+@keyframes csillagfeny {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.fooldal[data-vilag='ur'] .logo,
+.bolt-minta[data-vilag='ur'] .mintalogo {
+  color: #eef6ff;
+  text-shadow:
+    0 0 6px #7fe7ff,
+    0 0 18px #8a5cffcc,
+    0 3px 0 #3b2a7a;
+}
+[data-vilag='ur'] .thunder {
+  background: #23285a;
+  box-shadow:
+    inset 0 0 0 3px #7fe7ff,
+    0 0 14px #7fe7ff88;
+}
+[data-vilag='ur'] .kartya {
+  border-color: #8f9cff;
+  box-shadow:
+    0 0 0 1px #2b2f66,
+    0 0 16px #6c7ae066;
+}
+
+.ur-bolygo {
+  top: clamp(14px, 5cqw, 110px);
+  right: -5cqw;
+  width: clamp(80px, 25cqw, 400px);
+  animation: ur-lebeg 18s ease-in-out infinite alternate;
+}
+@keyframes ur-lebeg {
+  to {
+    transform: translateY(12px) rotate(4deg);
+  }
+}
+.ur-savok {
+  animation: ur-savok 28s linear infinite;
+}
+@keyframes ur-savok {
+  to {
+    transform: translateX(-100px);
+  }
+}
+.ur-hold {
+  top: clamp(90px, 28cqw, 440px);
+  left: 3cqw;
+  width: clamp(28px, 6cqw, 90px);
+  animation: ur-lebeg 11s ease-in-out -4s infinite alternate;
+}
+.ur-urhajos {
+  left: 4cqw;
+  bottom: clamp(30px, 12cqh, 280px);
+  width: clamp(36px, 7cqw, 115px);
+  animation: ur-sodrodik 16s ease-in-out infinite alternate;
+}
+@keyframes ur-sodrodik {
+  from {
+    transform: translate(0, 0) rotate(-12deg);
+  }
+  to {
+    transform: translate(3cqw, -40px) rotate(14deg);
+  }
+}
+.ur-kez {
+  transform-box: fill-box;
+  transform-origin: 0 100%;
+  animation: integet 1.4s ease-in-out infinite alternate;
+}
+@keyframes integet {
+  to {
+    transform: rotate(-16deg);
+  }
+}
+.ur-muhold {
+  top: clamp(60px, 15cqw, 240px);
+  left: 0;
+  width: clamp(40px, 8cqw, 130px);
+  animation: ur-atrepul 70s linear -25s infinite;
+}
+@keyframes ur-atrepul {
+  from {
+    transform: translateX(-12cqw) rotate(-8deg);
+  }
+  to {
+    transform: translateX(112cqw) rotate(20deg);
+  }
+}
+.ur-led {
+  fill: #ff5d8f;
+  animation: led 1.6s steps(1) infinite;
+}
+@keyframes led {
+  50% {
+    fill: #4b1730;
+  }
+}
+.ur-hullo {
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  width: clamp(50px, 12cqw, 180px);
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #fff, #bfe6ff88 30%, transparent);
+  opacity: 0;
+  animation: hullocsillag calc(var(--t) * 1s) ease-in calc(var(--k) * 1s) infinite;
+}
+@keyframes hullocsillag {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(-28deg);
+  }
+  3% {
+    opacity: 1;
+  }
+  12%,
+  100% {
+    opacity: 0;
+    transform: translate(-28cqw, 15cqw) rotate(-28deg);
+  }
+}
+
+/* ================================================================ középkor */
+[data-vilag='kozepkor'] {
+  --papir: #f6e9c8;
+  --vonal: #8a6a3a;
+  --gomb: #7a2e1f;
+  --betu: #3a2614;
+}
+[data-vilag='kozepkor']::before {
+  background:
+    radial-gradient(circle, #fff6d6 1px, transparent 1.6px) 0 0 / 89px 97px,
+    radial-gradient(circle, #ffe9b3 1.2px, transparent 2px) 30px 50px / 173px 151px;
+  mask-image: linear-gradient(#000, #000 28%, transparent 55%);
+  animation: csillagfeny 4.6s ease-in-out infinite alternate;
+}
+.fooldal[data-vilag='kozepkor'] .logo,
+.bolt-minta[data-vilag='kozepkor'] .mintalogo {
+  color: #f3d27a;
+  text-shadow:
+    0 2px 0 #8a5a1c,
+    0 4px 0 #4a2c10,
+    0 6px 10px #1b1027aa;
+}
+[data-vilag='kozepkor'] .thunder {
+  background: #7a2e1f;
+  box-shadow:
+    inset 0 0 0 3px #e0b43a,
+    0 3px 0 #3a1a10;
+}
+[data-vilag='kozepkor'] .kartya {
+  border-color: #e0b43a #a87d2c #6e4f1c;
+  box-shadow:
+    0 0 0 2px #3a2614,
+    0 4px 0 #1f1630;
+}
+
+.kk-hold {
+  top: clamp(12px, 5cqw, 90px);
+  right: 7cqw;
+  width: clamp(40px, 9cqw, 130px);
+}
+.kk-holdfeny {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: holdfeny 5s ease-in-out infinite alternate;
+}
+@keyframes holdfeny {
+  from {
+    opacity: 0.6;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+.kk-taj {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(70px, 24cqw, 360px);
+}
+.kk-zaszlo {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  animation: zaszlo 1.5s ease-in-out infinite alternate;
+  animation-delay: calc(var(--k, 0) * -0.5s);
+}
+@keyframes zaszlo {
+  from {
+    transform: skewY(-8deg) scaleX(0.88);
+  }
+  to {
+    transform: skewY(7deg) scaleX(1.06);
+  }
+}
+.kk-ablak {
+  animation: ablakfeny 2.6s ease-in-out infinite alternate;
+  animation-delay: calc(var(--k) * -0.7s);
+}
+@keyframes ablakfeny {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.kk-sarkany {
+  top: clamp(40px, 13cqw, 200px);
+  left: 0;
+  width: clamp(50px, 10cqw, 150px);
+  animation: sarkany 36s linear infinite;
+}
+@keyframes sarkany {
+  0% {
+    transform: translate(-16cqw, 0);
+  }
+  25% {
+    transform: translate(18cqw, -18px);
+  }
+  50% {
+    transform: translate(52cqw, 10px);
+  }
+  75% {
+    transform: translate(86cqw, -14px);
+  }
+  100% {
+    transform: translate(118cqw, 0);
+  }
+}
+.kk-szarny {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: szarnycsapas 0.55s ease-in-out infinite alternate;
+}
+@keyframes szarnycsapas {
+  to {
+    transform: scaleY(-0.55);
+  }
+}
+.kk-madarak {
+  top: clamp(60px, 22cqw, 300px);
+  left: 0;
+  width: clamp(30px, 5cqw, 70px);
+  animation: madarak 50s linear -18s infinite;
+}
+@keyframes madarak {
+  from {
+    transform: translateX(110cqw);
+  }
+  to {
+    transform: translateX(-12cqw);
+  }
+}
+
+/* ================================================================ effektek */
+.effekt {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+}
+.effekt-minta {
+  position: absolute;
+  z-index: 0;
+}
+.effekt i {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: -6%;
+}
+
+.effekt-hopehely i {
+  width: calc(7px * var(--m));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 5px #fff;
+  opacity: 0.85;
+  animation: ho-hull calc(var(--t) * 14s) linear calc(var(--k) * 1s) infinite;
+}
+@keyframes ho-hull {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(calc(var(--s) * 40px), 56cqh);
+  }
+  100% {
+    transform: translate(0, 112cqh);
+  }
+}
+
+.effekt-buborek i {
+  top: 104%;
+  width: calc(20px * var(--m));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1.5px solid #ffffffbb;
+  background: radial-gradient(circle at 32% 30%, #ffffffaa 0 12%, #a8e3ff33 30%, transparent 70%);
+  animation: buborek-fel calc(var(--t) * 16s) ease-in-out calc(var(--k) * 1s) infinite;
+}
+@keyframes buborek-fel {
+  0% {
+    transform: translate(0, 0);
+  }
+  33% {
+    transform: translate(calc(var(--s) * 30px), -40cqh);
+  }
+  66% {
+    transform: translate(calc(var(--s) * -24px), -80cqh);
+  }
+  100% {
+    transform: translate(0, -116cqh);
+  }
+}
+
+.effekt-level i {
+  width: calc(16px * var(--m));
+  height: calc(11px * var(--m));
+  border-radius: 0 80% 0 80%;
+  background: linear-gradient(135deg, #f2a33a, #c8452c);
+  animation: level-hull calc(var(--t) * 17s) linear calc(var(--k) * 1s) infinite;
+}
+.effekt-level i:nth-child(3n) {
+  background: linear-gradient(135deg, #f6cf4a, #d9822b);
+}
+.effekt-level i:nth-child(4n) {
+  background: linear-gradient(135deg, #b5452f, #7d2a1d);
+}
+@keyframes level-hull {
+  0% {
+    transform: translate(0, 0) rotate(calc(var(--r) * 1deg));
+  }
+  25% {
+    transform: translate(calc(var(--s) * 70px), 28cqh) rotate(calc(var(--r) * 1deg + 120deg));
+  }
+  50% {
+    transform: translate(calc(var(--s) * -30px), 56cqh) rotate(calc(var(--r) * 1deg + 200deg));
+  }
+  75% {
+    transform: translate(calc(var(--s) * 60px), 84cqh) rotate(calc(var(--r) * 1deg + 300deg));
+  }
+  100% {
+    transform: translate(0, 112cqh) rotate(calc(var(--r) * 1deg + 400deg));
+  }
+}
+
+.effekt-szentjanos i {
+  top: calc(20% + var(--y) * 0.75%);
+  width: calc(5px * var(--m));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f4ff8a;
+  box-shadow: 0 0 8px 3px #e6ff6b99;
+  animation:
+    szentjanos-repul calc(var(--t) * 9s) ease-in-out calc(var(--k) * 1s) infinite alternate,
+    szentjanos-villog calc(var(--t) * 2.4s) ease-in-out calc(var(--k) * 0.3s) infinite alternate;
+}
+@keyframes szentjanos-repul {
+  33% {
+    transform: translate(calc(var(--s) * 50px), -30px);
+  }
+  66% {
+    transform: translate(calc(var(--s) * -30px), 20px);
+  }
+  100% {
+    transform: translate(calc(var(--s) * 60px), 40px);
+  }
+}
+@keyframes szentjanos-villog {
+  from {
+    opacity: 0.1;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.effekt-konfetti i {
+  width: calc(8px * var(--m));
+  height: calc(13px * var(--m));
+  background: #ff5d8f;
+  animation: konfetti-hull calc(var(--t) * 9s) linear calc(var(--k) * 1s) infinite;
+}
+.effekt-konfetti i:nth-child(5n + 1) {
+  background: #ffd23f;
+}
+.effekt-konfetti i:nth-child(5n + 2) {
+  background: #3bceac;
+}
+.effekt-konfetti i:nth-child(5n + 3) {
+  background: #5d9bff;
+}
+.effekt-konfetti i:nth-child(5n + 4) {
+  background: #b46bff;
+}
+@keyframes konfetti-hull {
+  0% {
+    transform: translate(0, 0) rotate(calc(var(--r) * 1deg)) rotateX(0);
+  }
+  50% {
+    transform: translate(calc(var(--s) * 50px), 56cqh) rotate(calc(var(--r) * 1deg + 360deg)) rotateX(540deg);
+  }
+  100% {
+    transform: translate(0, 112cqh) rotate(calc(var(--r) * 1deg + 720deg)) rotateX(1080deg);
+  }
+}
+
+.effekt-hullocsillag i {
+  top: calc(var(--y) * 0.55%);
+  left: calc(20% + var(--x) * 0.8%);
+  width: clamp(50px, 11cqw, 170px);
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #fff, #ffe9b388 30%, transparent);
+  opacity: 0;
+  animation: hullocsillag calc(var(--t) * 8s) ease-in calc(var(--k) * 0.6s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .effekt {
+    display: none;
+  }
+  .diszlet *,
+  [data-vilag='ur']::before,
+  [data-vilag='ur']::after,
+  [data-vilag='kozepkor']::before {
+    animation: none !important;
+  }
+}

@@ -1,17 +1,28 @@
 import { useRef, useState } from 'react'
-import { Bolt, Disz } from './BoltAblak'
-import { alap, katalogus, megjelenes } from './bolt'
+import { Bolt } from './BoltAblak'
+import { katalogus, megjelenes, szemelyesNormal } from './bolt'
+import { Disz, JatszoDisz } from './Diszek'
+import { Diszlet, Effekt } from './Vilagok'
 import { Link } from 'react-router-dom'
 import { zseton } from './kaszino/szabalyok'
 import { usePenztarca } from './kaszino/usePenztarca'
 import { oldalak } from './oldalak'
 import Thunder from './Thunder'
 import './Fooldal.css'
+import './Polc.css'
+
+// A díszhelyek csoportjai: bal és jobb oldali falipolcok, alul egy hosszú polc.
+const polcsorok = [
+  { nev: 'bal', helyek: [0, 1, 2] },
+  { nev: 'jobb', helyek: [3, 4, 5] },
+  { nev: 'also', helyek: [6, 7, 8, 9] },
+]
+const nevek = (id: string) => katalogus.find((t) => t.id === id)?.nev ?? id
 
 const Fooldal = () => {
   const penz = usePenztarca()
   const { allapot, hiba, ideiglenes, beolvas } = penz
-  const s = allapot?.szemelyes ?? alap
+  const s = szemelyesNormal(allapot?.szemelyes)
   const ablak = useRef<HTMLDialogElement>(null)
   const ecset = useRef<HTMLButtonElement>(null)
   const [targy, setTargy] = useState('')
@@ -41,6 +52,8 @@ const Fooldal = () => {
       data-hatter={s.hatter}
       style={megjelenes(s.tema === 'alap' ? s.hatter : s.tema, s)}
     >
+      <Diszlet tema={s.tema} />
+      <Effekt tipus={s.effekt} />
       <div className="fooldal-eszkozok">
         <button
           ref={ecset}
@@ -64,7 +77,7 @@ const Fooldal = () => {
             requestAnimationFrame(() =>
               document
                 .querySelector<HTMLButtonElement>(
-                  '.diszhely button:not(:disabled)',
+                  '.diszhely > button:not(.disz-gomb):not(:disabled)',
                 )
                 ?.focus(),
             )
@@ -85,14 +98,16 @@ const Fooldal = () => {
               <div className="fooldal-zseton-sugo-panel">
                 <h2>Mire jók a zsetonok?</h2>
                 <p>
-                  A zseton az oldal virtuális fizetőeszköze. A kaszinóban
-                  tétként használhatod, és nyereményként visszakerülhet a közös
-                  egyenlegedre. Ha elfogy, a takarítórészlegen sepréssel
-                  kereshetsz újra.
+                  A zseton az oldal virtuális fizetőeszköze, és sok játékban
+                  szerezhetsz belőle: a Strandröplabdában a pontjaidért, a
+                  kaszinóban nyereményként, és ha minden kötél szakad, a
+                  takarítórészlegen sepréssel is.
                 </p>
                 <p>
-                  Az ecsetgombbal háttereket, díszeket és teljes témákat
-                  vásárolhatsz a főoldalhoz.
+                  A zsetonjaidat itt, a főoldal díszítésére költheted el: az
+                  ecsetgombbal háttereket, teljes témákat, effekteket és a
+                  polcokra rakható díszeket vásárolhatsz. A díszek élnek:
+                  kattints rájuk!
                 </p>
               </div>
             </details>
@@ -129,7 +144,7 @@ const Fooldal = () => {
           >
             <Disz id={targy} />
           </span>
-          <strong>{katalogus.find((t) => t.id === targy)?.nev}</strong> Válassz
+          <strong>{nevek(targy)}</strong> Válassz
           szabad helyet, vagy húzd oda a díszt.{' '}
           <button onClick={befejez}>Mégse</button>
           {helyHiba && <p role="alert">{helyHiba}</p>}
@@ -142,34 +157,6 @@ const Fooldal = () => {
           if (targy && e.key === 'Escape') befejez()
         }}
       >
-        {s.helyek.map((id, i) => (
-          <div
-            className="diszhely"
-            key={i}
-            style={{ gridArea: 'h' + i }}
-            onDragOver={(e) => {
-              if (huzott.current === targy && targy && !id) e.preventDefault()
-            }}
-            onDrop={(e) => {
-              e.preventDefault()
-              if (huzott.current === targy && targy) void helyez(i)
-            }}
-          >
-            {id ? (
-              <Disz id={id} />
-            ) : (
-              targy && (
-                <button
-                  disabled={penz.folyamatban}
-                  aria-label={i + 1 + '. szabad hely'}
-                  onClick={() => void helyez(i)}
-                >
-                  ＋
-                </button>
-              )
-            )}
-          </div>
-        ))}{' '}
         <header className="fooldal-fejlec">
           <h1 className="logo">
             <span>KEVE</span>
@@ -193,6 +180,42 @@ const Fooldal = () => {
             </li>
           ))}
         </ul>
+        {polcsorok.map((sor) => (
+          <div key={sor.nev} className={'polcsor polcsor-' + sor.nev}>
+            {sor.helyek.map((i) => {
+              const id = s.helyek[i]
+              return (
+                <div
+                  className="diszhely"
+                  key={i}
+                  onDragOver={(e) => {
+                    if (huzott.current === targy && targy && !id) e.preventDefault()
+                  }}
+                  onDrop={(e) => {
+                    e.preventDefault()
+                    if (huzott.current === targy && targy) void helyez(i)
+                  }}
+                >
+                  {id ? (
+                    <JatszoDisz id={id} nev={nevek(id)} />
+                  ) : (
+                    targy && (
+                      <button
+                        disabled={penz.folyamatban}
+                        aria-label={i + 1 + '. szabad hely'}
+                        onClick={() => void helyez(i)}
+                      >
+                        ＋
+                      </button>
+                    )
+                  )}
+                  <span className="polclap" aria-hidden="true" />
+                </div>
+              )
+            })}
+            <span className="polclap polclap-hosszu" aria-hidden="true" />
+          </div>
+        ))}
       </div>
       <footer className="fooldal-lab">Készítette: Kocsis Király Keve</footer>
     </main>

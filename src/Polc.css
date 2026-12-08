@@ -1,0 +1,313 @@
+/* A főoldal díszpolcai: bal és jobb oldalon 3–3 kis falipolc, alul egy hosszú
+   polc 4 hellyel. A polc anyaga a témától függ (fa, bambusz, jég, fém, kő). */
+
+.fooldal {
+  --polc-teteje: #e6b986;
+  --polc-eleje: #b8794a;
+  --polc-alja: #8a542f;
+  --polc-minta: repeating-linear-gradient(
+    90deg,
+    transparent 0 23px,
+    #6b3f2022 23px 25px,
+    transparent 25px 41px,
+    #6b3f2014 41px 42px,
+    transparent 42px 64px
+  );
+  --polc-konzol: #8f6a35;
+  --polc-arnyek: 0 9px 10px -5px #1d142855;
+}
+
+.berendezes {
+  max-width: 1500px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(104px, 1.3fr) repeat(2, minmax(0, 7fr)) minmax(104px, 1.3fr);
+  grid-template-areas:
+    'bal fej fej jobb'
+    'bal lap lap jobb'
+    '. also also .';
+  column-gap: 14px;
+}
+.berendezes[data-polc='false'] {
+  display: block;
+}
+.berendezes[data-polc='false'] .polcsor {
+  display: none;
+}
+.berendezes .kartyak {
+  grid-area: lap;
+  width: 100%;
+}
+.fooldal-fejlec {
+  grid-area: fej;
+}
+
+.polcsor {
+  position: relative;
+  display: flex;
+}
+.polcsor-bal {
+  grid-area: bal;
+}
+.polcsor-jobb {
+  grid-area: jobb;
+}
+.polcsor-bal,
+.polcsor-jobb {
+  flex-direction: column;
+  justify-content: space-around;
+  padding-block: 10px 20px;
+}
+.polcsor-also {
+  grid-area: also;
+  justify-content: space-evenly;
+  margin-top: 34px;
+  padding-inline: 3%;
+}
+
+.diszhely {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 0;
+  min-height: 108px;
+  padding-bottom: 12px;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+.polcsor-also .diszhely {
+  flex: 1;
+}
+.diszhely:has(> button:not(.disz-gomb)) {
+  pointer-events: auto;
+  align-items: center;
+}
+.diszhely > button:not(.disz-gomb) {
+  cursor: pointer;
+  margin-bottom: 8px;
+  background: var(--papir);
+  color: var(--gomb);
+  border: 2px dashed var(--vonal);
+  border-radius: 14px;
+  width: 54px;
+  height: 54px;
+  font-size: 26px;
+}
+.diszhely .diszrajz {
+  width: 80px;
+  height: 80px;
+}
+
+/* ------------------------------------------------------------ a polclap */
+.polclap {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 0;
+  height: 12px;
+  border-radius: 3px;
+  background:
+    var(--polc-minta),
+    linear-gradient(var(--polc-teteje) 0 32%, var(--polc-eleje) 32% 80%, var(--polc-alja) 80%);
+  box-shadow: var(--polc-arnyek);
+  pointer-events: none;
+}
+.polclap::before,
+.polclap::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 15%;
+  width: 12px;
+  height: 18px;
+  background: var(--polc-konzol);
+  clip-path: polygon(0 0, 100% 0, 100% 22%, 30% 100%, 0 100%);
+}
+.polclap::after {
+  left: auto;
+  right: 15%;
+  transform: scaleX(-1);
+}
+.polclap-hosszu {
+  left: 0;
+  right: 0;
+}
+.polclap-hosszu::before {
+  left: 8%;
+}
+.polclap-hosszu::after {
+  right: 8%;
+}
+
+/* oldalt minden helynek saját kis polca van, alul egy közös hosszú */
+.polcsor-also > .diszhely > .polclap,
+.polcsor-bal > .polclap-hosszu,
+.polcsor-jobb > .polclap-hosszu {
+  display: none;
+}
+/* az üres polc halványabb, amíg nem raksz le valamit */
+.diszhely:not(:has(> button)) > .polclap {
+  opacity: 0.5;
+}
+
+/* ------------------------------------------------------------ témák */
+[data-vilag='dzsungel'] {
+  --polc-teteje: #d7e08e;
+  --polc-eleje: #93a64a;
+  --polc-alja: #687a2c;
+  --polc-minta: repeating-linear-gradient(
+    90deg,
+    transparent 0 34px,
+    #4d5a1f99 34px 36px,
+    #e9f0b0aa 36px 37px,
+    transparent 37px 52px
+  );
+  --polc-konzol: #9c7b4a;
+}
+[data-vilag='dzsungel'] .polclap {
+  border-radius: 7px;
+}
+[data-vilag='dzsungel'] .polclap::before,
+[data-vilag='dzsungel'] .polclap::after {
+  /* kötélből font tartó */
+  width: 5px;
+  height: 22px;
+  clip-path: none;
+  border-radius: 3px;
+  background: repeating-linear-gradient(-45deg, #b8915a 0 3px, #7d5f35 3px 5px);
+}
+
+[data-vilag='sark'] {
+  --polc-teteje: #ffffff;
+  --polc-eleje: #c4ebf9;
+  --polc-alja: #8ccde6;
+  --polc-minta: linear-gradient(100deg, transparent 25%, #ffffffbb 35%, transparent 45%);
+  --polc-arnyek: 0 6px 12px -4px #2b6a8a55, inset 0 0 0 1px #ffffff88;
+}
+[data-vilag='sark'] .polclap::before {
+  /* jégcsapok */
+  left: 6%;
+  width: 88%;
+  height: 12px;
+  background: linear-gradient(#e6f8ff, #a5dcf0);
+  clip-path: polygon(
+    0 0, 100% 0, 97% 45%, 94% 0, 88% 95%, 83% 0, 71% 0, 67% 60%, 63% 0, 42% 0, 37% 100%, 32% 0, 15% 0, 11% 70%, 7% 0
+  );
+}
+[data-vilag='sark'] .polclap::after {
+  display: none;
+}
+
+[data-vilag='ur'] {
+  --polc-teteje: #e3e9f8;
+  --polc-eleje: #5a6489;
+  --polc-alja: #343b5c;
+  --polc-minta: linear-gradient(
+    90deg,
+    transparent 0 6%,
+    #7fe7ff 6% 7%,
+    transparent 7% 93%,
+    #7fe7ff 93% 94%,
+    transparent 94%
+  );
+  --polc-arnyek: 0 0 12px #7fe7ff55, 0 10px 14px -6px #000c;
+}
+[data-vilag='ur'] .polclap::before {
+  /* antigravitációs sugár tartja */
+  left: 12%;
+  width: 76%;
+  height: 26px;
+  background: linear-gradient(#7fe7ff66, transparent);
+  clip-path: polygon(0 0, 100% 0, 84% 100%, 16% 100%);
+  animation: antigrav 2.4s ease-in-out infinite alternate;
+}
+[data-vilag='ur'] .polclap::after {
+  /* villogó jelzőfény */
+  top: 3px;
+  right: 9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  clip-path: none;
+  transform: none;
+  background: #ff5d8f;
+  box-shadow: 0 0 6px #ff5d8f;
+  animation: polc-led 1.8s steps(1) infinite;
+}
+@keyframes antigrav {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes polc-led {
+  50% {
+    background: #3bceac;
+    box-shadow: 0 0 6px #3bceac;
+  }
+}
+
+[data-vilag='kozepkor'] {
+  --polc-teteje: #bdb4a6;
+  --polc-eleje: #857d72;
+  --polc-alja: #5b544b;
+  --polc-minta: repeating-linear-gradient(90deg, transparent 0 38px, #3d37307a 38px 40px);
+  --polc-konzol: #2e2a27;
+  --polc-arnyek: 0 9px 10px -5px #0009;
+}
+[data-vilag='kozepkor'] .polclap {
+  height: 14px;
+  border-radius: 2px;
+}
+[data-vilag='kozepkor'] .polclap::before,
+[data-vilag='kozepkor'] .polclap::after {
+  /* kovácsoltvas tartó */
+  width: 16px;
+  height: 22px;
+  clip-path: polygon(0 0, 100% 0, 100% 14%, 40% 30%, 22% 60%, 26% 100%, 0 100%);
+}
+
+/* ------------------------------------------------------------ keskeny képernyő */
+@media (max-width: 900px) {
+  .berendezes {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'fej' 'lap' 'bal' 'jobb' 'also';
+  }
+  .polcsor-bal,
+  .polcsor-jobb,
+  .polcsor-also {
+    flex-direction: row;
+    justify-content: space-evenly;
+    padding: 0 3%;
+    margin-top: 26px;
+  }
+  .polcsor .diszhely {
+    flex: 1;
+  }
+  .polcsor > .diszhely > .polclap {
+    display: none;
+  }
+  .polcsor > .polclap-hosszu {
+    display: block !important;
+  }
+  .diszhely .diszrajz {
+    width: 68px;
+    height: 68px;
+  }
+}
+@media (max-width: 420px) {
+  .diszhely .diszrajz {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-vilag='ur'] .polclap::before,
+  [data-vilag='ur'] .polclap::after {
+    animation: none;
+  }
+}

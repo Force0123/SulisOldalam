@@ -4,7 +4,6 @@
   --vonal: #a77750;
   --gomb: #613f70;
   --betu: #302638;
-  --polc: #bd855c;
 }
 .fooldal .logo,
 .fooldal .alcim,
@@ -30,61 +29,6 @@
   background: var(--papir);
   color: var(--gomb);
   cursor: pointer;
-}
-.berendezes {
-  max-width: 1450px;
-  margin: auto;
-  display: grid;
-  align-items: center;
-  grid-template-columns: minmax(62px, 1fr) repeat(2, minmax(0, 7fr)) minmax(
-      62px,
-      1fr
-    );
-  grid-template-areas: 'h0 fej fej h1' 'h2 lap lap h3' '. h4 h5 .';
-  gap: 12px;
-}
-.berendezes[data-polc='false'] {
-  display: block;
-}
-.berendezes[data-polc='false'] .diszhely {
-  display: none;
-}
-.berendezes .kartyak {
-  grid-area: lap;
-  width: 100%;
-}
-.fooldal-fejlec {
-  grid-area: fej;
-}
-.diszhely {
-  display: grid;
-  place-items: center;
-  min-height: 74px;
-  position: relative;
-  pointer-events: none;
-}
-.diszhely:has(button) {
-  pointer-events: auto;
-}
-.diszhely button {
-  cursor: pointer;
-  background: var(--papir);
-  color: var(--gomb);
-  border: 2px dashed var(--vonal);
-  border-radius: 14px;
-  width: 54px;
-  height: 54px;
-  font-size: 26px;
-}
-.diszhely:has(.diszrajz)::after {
-  content: '';
-  position: absolute;
-  bottom: 2px;
-  width: clamp(48px, 80%, 88px);
-  height: 8px;
-  background: var(--polc);
-  border-radius: 3px;
-  box-shadow: 0 4px 2px #241e292b;
 }
 .diszrajz {
   position: relative;
@@ -122,30 +66,6 @@
 .bolt-minta .diszrajz {
   width: 138px;
   height: 138px;
-}
-.d-akvarium::after {
-  content: '';
-  position: absolute;
-  right: 20%;
-  bottom: 32%;
-  width: 5%;
-  aspect-ratio: 1;
-  border: 1px solid #fff9;
-  border-radius: 50%;
-  animation: buborek 4s infinite;
-}
-@keyframes buborek {
-  from {
-    transform: translateY(4px);
-    opacity: 0;
-  }
-  50% {
-    opacity: 1;
-  }
-  to {
-    transform: translateY(-13px);
-    opacity: 0;
-  }
 }
 .lerakas {
   position: sticky;
@@ -327,28 +247,28 @@
   --papir: #eff4d9;
   --vonal: #739453;
   --gomb: #295637;
-  --polc: #85613e;
   --betu: #203e27;
 }
 [data-vilag='sark'] {
   --papir: #edf8ff;
   --vonal: #81b2cb;
   --gomb: #285777;
-  --polc: #d2f3ff;
   --betu: #163951;
 }
 .fooldal:is([data-vilag='dzsungel'], [data-vilag='sark']) {
   position: relative;
   isolation: isolate;
 }
-[data-vilag='dzsungel'] :is(.logo, .mintalogo) {
+.fooldal[data-vilag='dzsungel'] .logo,
+.bolt-minta[data-vilag='dzsungel'] .mintalogo {
   position: relative;
   color: #fff4bb;
   text-shadow:
     1px 3px #41673c,
     2px 5px #254d34;
 }
-[data-vilag='dzsungel'] :is(.logo > span, .mintalogo)::after {
+.fooldal[data-vilag='dzsungel'] .logo > span::after,
+.bolt-minta[data-vilag='dzsungel'] .mintalogo::after {
   content: '';
   position: absolute;
   inset: 10% -3% 3%;
@@ -370,14 +290,16 @@
   border-color: #748447 #785b39 #513d2b;
   box-shadow: 0 3px 0 #453e25;
 }
-[data-vilag='sark'] :is(.logo, .mintalogo) {
+.fooldal[data-vilag='sark'] .logo,
+.bolt-minta[data-vilag='sark'] .mintalogo {
   color: #e6fcff;
   text-shadow:
     0 2px #72bbd9,
     0 4px #447d9e,
     0 5px 6px #203957;
 }
-[data-vilag='sark'] :is(.logo > span, .mintalogo)::after {
+.fooldal[data-vilag='sark'] .logo > span::after,
+.bolt-minta[data-vilag='sark'] .mintalogo::after {
   content: '';
   position: absolute;
   bottom: -0.1em;
@@ -435,15 +357,6 @@
   background: #173340a8;
   color: white;
 }
-@media (max-width: 900px) {
-  .berendezes {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-areas: 'fej fej fej' 'lap lap lap' 'h0 h1 h2' 'h3 h4 h5';
-  }
-  .diszhely {
-    min-width: 0;
-  }
-}
 @media (max-width: 600px) {
   .boltablak {
     width: calc(100vw - 12px);
@@ -476,8 +389,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .fooldal::before,
-  .bolt-minta::before,
-  .diszrajz::after {
+  .bolt-minta::before {
     animation: none !important;
   }
 }
@@ -522,4 +434,12 @@
   [data-vilag='dzsungel'].bolt-minta::after {
     animation: none;
   }
+}
+.boltablak article .bolt-tipp {
+  margin-top: 8px;
+  font-size: 13px;
+  opacity: 0.8;
+}
+.bolt-minta .disz-gomb:hover {
+  transform: none;
 }

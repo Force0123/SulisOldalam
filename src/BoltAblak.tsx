@@ -1,15 +1,12 @@
+import './Bolt.css'
 import { useRef, useState } from 'react'
 import type { RefObject } from 'react'
-import { alap, katalogus, megjelenes } from './bolt'
+import { fulek, katalogus, megjelenes, szemelyesNormal } from './bolt'
 import type { BoltMuvelet, Ful } from './bolt'
+import { Disz, JatszoDisz } from './Diszek'
+import { Diszlet, Effekt } from './Vilagok'
 import { usePenztarca } from './kaszino/usePenztarca'
 import { zseton } from './kaszino/szabalyok'
-import './Bolt.css'
-
-export function Disz({ id }: { id: string }) {
-  return <span aria-hidden="true" className={'diszrajz d-' + id} />
-}
-const fulek: Ful[] = ['Háttér', 'Kiegészítők', 'Témák']
 type Props = {
   ablak: RefObject<HTMLDialogElement | null>
   penz: ReturnType<typeof usePenztarca>
@@ -90,7 +87,7 @@ export function Bolt({ ablak, penz, lerak }: Props) {
   const [ful, setFul] = useState<Ful>('Háttér')
   const [id, valaszt] = useState('feher')
   const t = katalogus.find((t) => t.id === id)!
-  const s = penz.allapot?.szemelyes ?? alap
+  const s = szemelyesNormal(penz.allapot?.szemelyes)
   const tulaj = !t.ar || s.sajat.includes(id)
   const osszeg = penz.allapot?.egyenleg ?? 0
   const marad = osszeg - t.ar * 100
@@ -102,7 +99,7 @@ export function Bolt({ ablak, penz, lerak }: Props) {
       setUzenet('A mentés nem sikerült. Próbáld újra.')
       return
     }
-    const sajat = friss.szemelyes ?? alap
+    const sajat = szemelyesNormal(friss.szemelyes)
     const siker =
       akcio === 'vesz'
         ? sajat.sajat.includes(id)
@@ -110,7 +107,11 @@ export function Bolt({ ablak, penz, lerak }: Props) {
           ? sajat.png === kep
           : akcio === 'eltesz'
             ? !sajat.helyek.includes(id)
-            : (ful === 'Témák' ? sajat.tema : sajat.hatter) === id
+            : (ful === 'Témák'
+                ? sajat.tema
+                : ful === 'Effektek'
+                  ? (sajat.effekt ?? 'nincs')
+                  : sajat.hatter) === id
     setUzenet(
       siker
         ? akcio === 'vesz'
@@ -125,8 +126,18 @@ export function Bolt({ ablak, penz, lerak }: Props) {
     valaszt(katalogus.find((t) => t.ful === f)!.id)
   }
   const aktiv =
-    ful === 'Háttér' ? s.hatter === id : ful === 'Témák' ? s.tema === id : false
+    ful === 'Háttér'
+      ? s.hatter === id
+      : ful === 'Témák'
+        ? s.tema === id
+        : ful === 'Effektek'
+          ? (s.effekt ?? 'nincs') === id
+          : false
   const disz = ful === 'Kiegészítők'
+  const effektFul = ful === 'Effektek'
+  // Díszeknél és effekteknél a jelenlegi téma előtt mutatjuk a terméket.
+  const kornyezet = disz || effektFul
+  const vilag = kornyezet ? s.tema : id
   const kint = s.helyek.includes(id)
   const minta = id === 'alap' ? s.hatter : id
   return (
@@ -151,10 +162,10 @@ export function Bolt({ ablak, penz, lerak }: Props) {
             onKeyDown={(e) => {
               const j = (
                 {
-                  ArrowLeft: (i + 2) % 3,
-                  ArrowRight: (i + 1) % 3,
+                  ArrowLeft: (i + fulek.length - 1) % fulek.length,
+                  ArrowRight: (i + 1) % fulek.length,
                   Home: 0,
-                  End: 2,
+                  End: fulek.length - 1,
                 } as Record<string, number>
               )[e.key]
               if (j !== undefined) {
@@ -188,7 +199,9 @@ export function Bolt({ ablak, penz, lerak }: Props) {
                 {disz ? (
                   <Disz id={p.id} />
                 ) : (
-                  <i aria-hidden="true" style={megjelenes(p.id, s)} />
+                  <i aria-hidden="true" style={megjelenes(p.id, s)}>
+                    {p.ikon}
+                  </i>
                 )}
                 <span>
                   {p.nev}
@@ -206,14 +219,16 @@ export function Bolt({ ablak, penz, lerak }: Props) {
         <article>
           <div
             className="bolt-minta"
-            data-vilag={disz ? s.tema : id}
+            data-vilag={vilag}
             style={megjelenes(
-              disz ? (s.tema === 'alap' ? s.hatter : s.tema) : minta,
+              kornyezet ? (s.tema === 'alap' ? s.hatter : s.tema) : minta,
               s,
             )}
           >
+            <Diszlet tema={vilag} />
+            {effektFul && <Effekt tipus={id} minta />}
             {disz ? (
-              <Disz id={id} />
+              <JatszoDisz key={id} id={id} nev={t.nev} />
             ) : (
               <>
                 <b className="mintalogo">KEVE ⚡ VILÁGA</b>
@@ -221,6 +236,7 @@ export function Bolt({ ablak, penz, lerak }: Props) {
               </>
             )}
           </div>
+          {disz && <p className="bolt-tipp">Kattints a díszre, és megmutatja, mit tud!</p>}
           <h3>{t.nev}</h3>
           <p>{t.ar ? t.ar + ' zseton' : 'Ingyenes'}</p>
           {!tulaj ? (

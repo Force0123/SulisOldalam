@@ -25,7 +25,12 @@ type Inditas = { tipus: 'inditas' } & (
 )
 
 type Dontes = { tipus: 'lap' | 'megall' | 'dupla' | 'begyujt'; id: string }
-export type Muvelet = BoltMuvelet | Inditas | Dontes | { tipus: 'ujrakezd' } | { tipus: 'sepres' }
+export type Muvelet = BoltMuvelet | Inditas | Dontes | { tipus: 'ujrakezd' } | { tipus: 'sepres' } | { tipus: 'roplabda'; esemeny: RoplabdaEsemeny }
+
+// A Strandröplabdában a saját csapatod pontjaiért járó zseton (egyenlegegységben, 100 = 1 zseton).
+export const roplabdaJutalmak = { pont: 1500, leutes: 2000, asz: 2500, blokk: 2500, meccs: 15000 }
+export type RoplabdaEsemeny = keyof typeof roplabdaJutalmak
+export const roplabdaEsemeny = (e: unknown): e is RoplabdaEsemeny => typeof e === 'string' && Object.hasOwn(roplabdaJutalmak, e)
 
 export const kezdetiAllapot: Allapot = { verzio: 0, egyenleg: 100_000, aktiv: null, eredmenyek: {} }
 export const minimumTet = 1000
@@ -141,7 +146,10 @@ function dontes(allapot: Allapot, muvelet: Dontes, most: number): Allapot {
 
 export function frissit(elozo: Allapot, most: number, muvelet?: Muvelet, vartVerzio?: number) {
   let allapot = elszamolLejart(elozo, most)
-  if (muvelet && vartVerzio === elozo.verzio) {
+  if (muvelet?.tipus === 'roplabda') {
+    // A játék eseményei gyorsan jöhetnek egymás után, ezért nem várunk adott verziót.
+    if (roplabdaEsemeny(muvelet.esemeny)) allapot = { ...allapot, egyenleg: allapot.egyenleg + roplabdaJutalmak[muvelet.esemeny] }
+  } else if (muvelet && vartVerzio === elozo.verzio) {
     if (muvelet.tipus === 'bolt') {
       const uj = boltiModositas(allapot.szemelyes ?? alap, allapot.egyenleg, muvelet)
       if (uj) allapot = { ...allapot, ...uj }

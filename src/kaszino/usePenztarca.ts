@@ -1,7 +1,7 @@
 import { crashCelIdo } from './allapot'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { taroltAllapot } from './allapot'
-import type { Allapot, Muvelet } from './allapot'
+import type { Allapot, Muvelet, RoplabdaEsemeny } from './allapot'
 
 export function usePenztarca() {
   const [allapot, setAllapot] = useState<Allapot>()
@@ -74,6 +74,26 @@ export function usePenztarca() {
     }
   }
 
-  return { allapot, hiba, ideiglenes, folyamatban, vegrehajt, beolvas }
+  // A röplabda jutalmait sorban írjuk jóvá, a többi művelet zárától függetlenül.
+  const jovairasok = useRef<Promise<unknown>>(Promise.resolve())
+  const jovair = useCallback((esemeny: RoplabdaEsemeny) => {
+    const kovetkezo = jovairasok.current.then(async () => {
+      try {
+        const friss = await taroltAllapot({ tipus: 'roplabda', esemeny })
+        setAllapot((elozo) => elozo && elozo.verzio > friss.allapot.verzio ? elozo : friss.allapot)
+        setHiba(false)
+        setIdeiglenes(friss.ideiglenes)
+        if (friss.valtozott) csatorna.current?.postMessage(friss.allapot.verzio)
+        return friss.valtozott
+      } catch {
+        setHiba(true)
+        return false
+      }
+    })
+    jovairasok.current = kovetkezo
+    return kovetkezo
+  }, [])
+
+  return { allapot, hiba, ideiglenes, folyamatban, vegrehajt, beolvas, jovair }
 }
 

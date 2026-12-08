@@ -6,7 +6,8 @@ import { usePenztarca } from './kaszino/usePenztarca'
 import './Jatek.css'
 
 // A Unity WebGL build a public/unity/volleyball mappában van, onnan töltjük be iframe-ben.
-const GAME_URL = '/unity/volleyball/index.html'
+// A v= a build tartalmából számolt azonosító (vite.config.ts), hogy a böngésző ne keverje a régit az újjal.
+const GAME_URL = `/unity/volleyball/index.html?v=${import.meta.env.VITE_ROPLABDA_VERZIO}`
 
 const esemenyNevek: Record<RoplabdaEsemeny, string> = {
   pont: 'Pont',

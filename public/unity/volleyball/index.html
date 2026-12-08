@@ -38,12 +38,17 @@
         betoltes.appendChild(div);
       }
 
+      // A weboldal a build tartalmából számolt v= azonosítót adja át; ezt minden
+      // buildfájl címéhez hozzáfűzzük, így új buildnél a böngésző nem a régi fájlokat
+      // használja (különben a régi framework.js nem illik az új .wasm-hoz).
+      var verzio = new URLSearchParams(location.search).get("v");
+      var v = verzio ? "?v=" + encodeURIComponent(verzio) : "";
       var buildUrl = "Build";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/Web.data.unityweb",
-        frameworkUrl: buildUrl + "/Web.framework.js.unityweb",
-        codeUrl: buildUrl + "/Web.wasm.unityweb",
+        dataUrl: buildUrl + "/Web.data.unityweb" + v,
+        frameworkUrl: buildUrl + "/Web.framework.js.unityweb" + v,
+        codeUrl: buildUrl + "/Web.wasm.unityweb" + v,
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "Valliballl",
@@ -58,7 +63,7 @@
       canvas.addEventListener("pointerdown", function () { canvas.focus(); });
 
       var script = document.createElement("script");
-      script.src = buildUrl + "/Web.loader.js";
+      script.src = buildUrl + "/Web.loader.js" + v;
       script.onload = function () {
         createUnityInstance(canvas, config, function (progress) {
           savTele.style.width = 100 * progress + "%";

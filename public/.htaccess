@@ -5,3 +5,10 @@
     RewriteCond %{REQUEST_FILENAME}  !-d
     RewriteRule ^ index.html [L]
 </IfModule>
+# A HTML oldalakat a böngésző mindig ellenőrizze újra (304, ha nem változott),
+# így egy friss feltöltés után nem marad régi oldal a gyorsítótárban.
+<IfModule mod_headers.c>
+    <FilesMatch "\.html$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
